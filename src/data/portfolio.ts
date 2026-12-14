@@ -22,7 +22,7 @@ type Localized<T = string> = Record<Locale, T>;
 export const site = {
   name: "Valentín Virzi",
   wordmark: "valentin.virzi",
-  url: "https://portfolio-valentin-virzi.vercel.app",
+  url: "https://valentin-virzi.vercel.app",
   location: "Buenos Aires, Argentina",
   email: "v.virzi@hotmail.com",
   github: "https://github.com/valenvirzi",

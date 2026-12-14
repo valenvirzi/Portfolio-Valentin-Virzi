@@ -27,7 +27,7 @@ A junior developer who combines clean frontend work with 6+ years of real B2B ex
 
 ## Capabilities and Constraints
 
-- Stack in place: Next.js 16 (App Router, SSG), TypeScript, Tailwind CSS v4, deployed on Vercel (`portfolio-valentin-virzi.vercel.app`).
+- Stack in place: Next.js 16 (App Router, SSG), TypeScript, Tailwind CSS v4, deployed on Vercel (`valentin-virzi.vercel.app`).
 - All content (copy, projects, stack, links) lives in `src/data/portfolio.ts` with `en` and `es` copy. It must stay editable from that one file.
 - The site must render fully without client JavaScript. Interactivity is limited to copy-email, the theme toggle and the language switch.
 - Targets: Lighthouse 95+, full keyboard navigation, mobile-first.
