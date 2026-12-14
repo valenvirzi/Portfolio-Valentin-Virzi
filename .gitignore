@@ -15,3 +15,6 @@ next-env.d.ts
 
 # screenshot capture scratch
 .screenshots
+
+# local AI tool config
+.gemini
