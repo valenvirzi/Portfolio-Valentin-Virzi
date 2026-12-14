@@ -1,0 +1,99 @@
+import Link from "next/link";
+import { content, locales, site, type Locale } from "@/data/portfolio";
+import { ThemeToggle } from "./ThemeToggle";
+import { ExternalLink } from "./ui";
+
+export function Header({ locale }: { locale: Locale }) {
+  const c = content[locale];
+  const links = [
+    { href: "#projects", label: c.nav.projects },
+    { href: "#stack", label: c.nav.stack },
+    { href: "#about", label: c.nav.about },
+    { href: "#contact", label: c.nav.contact },
+  ];
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-bg/80 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70">
+      <div className="container-page flex h-14 items-center justify-between gap-4">
+        <a
+          href="#top"
+          className="font-mono text-sm font-medium tracking-tight text-fg"
+          aria-label={site.name}
+        >
+          {site.wordmark}
+          <span className="text-accent">_</span>
+        </a>
+
+        <div className="flex items-center gap-1 sm:gap-2">
+          <nav aria-label={c.a11y.primaryNav} className="hidden md:block">
+            <ul className="flex items-center gap-1">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <span className="mx-1 hidden h-5 w-px bg-border md:block" aria-hidden />
+
+          {/* Language switch: plain links to statically generated routes. */}
+          <div className="flex items-center font-mono text-xs" lang="en">
+            {locales.map((l, i) => (
+              <span key={l} className="flex items-center">
+                {i > 0 && <span className="px-0.5 text-subtle" aria-hidden>|</span>}
+                {l === locale ? (
+                  <span aria-current="true" className="px-1.5 py-2 text-fg">
+                    {l.toUpperCase()}
+                  </span>
+                ) : (
+                  <Link
+                    href={`/${l}`}
+                    hrefLang={l}
+                    lang={l}
+                    aria-label={c.a11y.switchLang}
+                    className="rounded px-1.5 py-2 text-subtle transition-colors hover:text-fg"
+                  >
+                    {l.toUpperCase()}
+                  </Link>
+                )}
+              </span>
+            ))}
+          </div>
+
+          <ThemeToggle toLight={c.a11y.themeToLight} toDark={c.a11y.themeToDark} />
+
+          <ExternalLink
+            href={site.cv[locale]}
+            className="ml-1 hidden h-8 items-center rounded-md border border-border-strong px-3 text-xs font-medium text-fg transition-colors hover:bg-surface-2 sm:inline-flex"
+          >
+            {c.nav.cv}
+          </ExternalLink>
+        </div>
+      </div>
+
+      {/* Mobile: anchor links on a second, scrollable row. */}
+      <nav aria-label={c.a11y.primaryNav} className="border-t border-border md:hidden">
+        <ul className="container-page flex gap-1 overflow-x-auto py-1 [scrollbar-width:none]">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="block px-2 py-2 text-sm whitespace-nowrap text-muted hover:text-fg">
+                {l.label}
+              </a>
+            </li>
+          ))}
+          <li className="ml-auto sm:hidden">
+            <ExternalLink href={site.cv[locale]} className="block px-2 py-2 text-sm font-medium text-fg">
+              {c.nav.cv}
+            </ExternalLink>
+          </li>
+        </ul>
+      </nav>
+    </header>
+  );
+}
