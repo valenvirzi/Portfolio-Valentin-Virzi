@@ -1,50 +1,36 @@
-# React + TypeScript + Vite
+# Valentín Virzi — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4. Fully static (SSG), bilingual (`/en`, `/es`).
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
+npm run dev      # http://localhost:3000 → redirects to /en
+npm run build    # static build; checks types
+npm run lint
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## Editing content
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+Everything lives in **`src/data/portfolio.ts`**:
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+- `site` — name, email, GitHub, LinkedIn, CV links (per language)
+- `projects` — case-study cards. The first one is the full-width featured card.
+  Add a 16:10 screenshot to `public/projects/` and set `image: "/projects/name.webp"`.
+  Leave `sourceUrl` empty for private repos.
+- `stack` — the three skill columns
+- `content.en` / `content.es` — all UI copy
+
+## Structure
+
+```
+src/
+  app/
+    globals.css               design tokens (dark default + light)
+    [lang]/layout.tsx         <html>, fonts, metadata, OG/Twitter, JSON-LD
+    [lang]/page.tsx           page composition
+    [lang]/opengraph-image.tsx  generated 1200×630 link preview per language
+    sitemap.ts, robots.ts, icon.svg
+  components/                 Header, Hero, Projects, BrowserFrame, Stack, About, Contact,
+                              CopyEmailButton + ThemeToggle (the only client components)
+  data/portfolio.ts           single source of truth
 ```
