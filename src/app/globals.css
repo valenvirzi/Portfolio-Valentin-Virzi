@@ -16,7 +16,7 @@
   --border-strong: #2e2e33;
   --fg: #f4f4f5;
   --muted: #a1a1aa;
-  --subtle: #71717a;
+  --subtle: #86868f; /* 5.5:1 on --bg, 5.0:1 on --surface-2 */
 
   --accent: #34d399; /* emerald-400 — 10.6:1 on --bg */
   --accent-fg: #052e1c; /* text on accent fills */
@@ -39,7 +39,7 @@
   --accent: #047857; /* emerald-700 — 5.5:1 on white */
   --accent-fg: #ffffff;
   --accent-soft: rgb(4 120 87 / 0.08);
-  --ring: rgb(4 120 87 / 0.5);
+  --ring: #047857; /* opaque: 5.5:1 against the light surfaces */
 }
 
 @theme inline {
@@ -110,6 +110,20 @@
   padding-inline: 1.25rem;
   @media (width >= 40rem) {
     padding-inline: 2rem;
+  }
+}
+
+/* Grows a small link's hit area to at least 44×44 without changing layout. */
+@utility hit-44 {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
   }
 }
 

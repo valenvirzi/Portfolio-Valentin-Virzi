@@ -96,8 +96,8 @@
       },
       "ink-subtle": {
         "role": "neutral",
-        "displayName": "Subtle",
-        "canonical": "#71717a",
+        "displayName": "Ink Subtle",
+        "canonical": "#86868f",
         "cssVar": "--subtle"
       },
       "paper-bg": {
@@ -154,7 +154,7 @@
       },
       "paper-subtle": {
         "role": "neutral",
-        "displayName": "Subtle",
+        "displayName": "Paper Subtle",
         "canonical": "#71717a",
         "cssVar": "--subtle (light)"
       }
@@ -342,6 +342,7 @@
       "**Do** show proof in the browser frame: real 1600×1000 webp screenshots under 200 KB, with the information in the top 60%, using test data only.",
       "**Do** keep cards flat: hairline `--border`, which goes to `--border-strong` on hover.",
       "**Do** wrap all motion in `motion-safe:` or rely on the global reduced-motion override.",
+      "**Do** add `hit-44` to any text-sized link or pill, and keep real controls at 40px or more.",
       "**Do** keep every string in `src/data/portfolio.ts` with EN and ES peers."
     ],
     "donts": [

@@ -1,7 +1,7 @@
 import { content, projects, site, t, type Locale, type Project } from "@/data/portfolio";
 import { BrowserFrame } from "./BrowserFrame";
 import { ArrowUpRightIcon, GitHubIcon, LockIcon } from "./icons";
-import { ExternalLink, SectionHeading, Tag } from "./ui";
+import { buttonStyles, ExternalLink, SectionHeading, Tag } from "./ui";
 
 export function Projects({ locale }: { locale: Locale }) {
   const c = content[locale].projects;
@@ -10,7 +10,7 @@ export function Projects({ locale }: { locale: Locale }) {
   const lastIsWide = rest.length % 2 === 1;
 
   return (
-    <section aria-labelledby="projects" className="container-page py-20 sm:py-28">
+    <section aria-labelledby="projects" className="container-page pt-14 pb-20 sm:pt-12 sm:pb-28">
       <SectionHeading id="projects" eyebrow={c.eyebrow} title={c.title} intro={c.intro} />
 
       <ul className="grid gap-5 md:grid-cols-2">
@@ -32,7 +32,7 @@ export function Projects({ locale }: { locale: Locale }) {
       <div className="mt-8 flex justify-end">
         <ExternalLink
           href={site.github}
-          className="group inline-flex items-center gap-1.5 font-mono text-sm text-muted transition-colors hover:text-fg"
+          className="group hit-44 inline-flex items-center gap-1.5 font-mono text-sm text-muted transition-colors hover:text-fg"
         >
           {c.more}
           <ArrowUpRightIcon className="transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
@@ -55,6 +55,7 @@ function ProjectCard({
 }) {
   const c = content[locale].projects;
   const titleId = `project-${p.id}`;
+  const title = t(p.title, locale);
 
   return (
     <article
@@ -67,8 +68,11 @@ function ProjectCard({
         domain={p.domain}
         image={p.image}
         mobileImage={p.mobileImage}
+        mobileVideo={p.mobileVideo}
+        videoLabels={{ pause: c.pauseVideo, play: c.playVideo }}
         alt={t(p.summary, locale)}
         priority={priority}
+        wide={wide}
       />
 
       <div className="flex min-w-0 flex-1 flex-col px-1 pb-1">
@@ -76,14 +80,17 @@ function ProjectCard({
           <span>{t(p.role, locale)}</span>
           {p.featured &&
             (p.productionUrl ? (
-              <ExternalLink
-                href={p.productionUrl}
-                className="inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent-soft px-2 py-px text-accent transition-colors hover:border-accent/60"
-              >
-                {c.featured}
-                <ArrowUpRightIcon className="size-3" />
-                <span className="sr-only">: {p.title}</span>
-              </ExternalLink>
+              <span className="inline-flex items-center gap-2">
+                <ExternalLink
+                  href={p.productionUrl}
+                  className="hit-44 inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent-soft px-2 py-px text-accent transition-colors hover:border-accent/60"
+                >
+                  {c.featured}
+                  <ArrowUpRightIcon className="size-3" />
+                  <span className="sr-only">: {title} ({c.productionNote})</span>
+                </ExternalLink>
+                <span aria-hidden>{c.productionNote}</span>
+              </span>
             ) : (
               <span className="rounded-full border border-accent/30 bg-accent-soft px-2 py-px text-accent">
                 {c.featured}
@@ -92,7 +99,7 @@ function ProjectCard({
         </div>
 
         <h3 id={titleId} className="mt-2 text-lg font-semibold tracking-tight text-fg">
-          {p.title}
+          {title}
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(p.summary, locale)}</p>
 
@@ -116,7 +123,7 @@ function ProjectCard({
           </div>
         </dl>
 
-        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
+        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={c.stackLabel}>
           {p.stack.map((s) => (
             <Tag key={s}>{s}</Tag>
           ))}
@@ -126,21 +133,25 @@ function ProjectCard({
           {p.liveUrl && (
             <ExternalLink
               href={p.liveUrl}
-              className="inline-flex items-center gap-1.5 font-medium text-fg underline-offset-4 hover:underline"
+              className={
+                p.featured
+                  ? `${buttonStyles.base} ${buttonStyles.secondary}`
+                  : "hit-44 inline-flex items-center gap-1.5 font-medium text-fg underline-offset-4 hover:underline"
+              }
             >
               {c.live}
               <ArrowUpRightIcon className="text-accent" />
-              <span className="sr-only">: {p.title}</span>
+              <span className="sr-only">: {title}</span>
             </ExternalLink>
           )}
           {p.sourceUrl ? (
             <ExternalLink
               href={p.sourceUrl}
-              className="inline-flex items-center gap-1.5 text-muted underline-offset-4 hover:text-fg hover:underline"
+              className="hit-44 inline-flex items-center gap-1.5 text-muted underline-offset-4 hover:text-fg hover:underline"
             >
               <GitHubIcon className="size-3.5" />
               {c.source}
-              <span className="sr-only">: {p.title}</span>
+              <span className="sr-only">: {title}</span>
             </ExternalLink>
           ) : (
             <span className="inline-flex items-center gap-1.5 text-subtle">

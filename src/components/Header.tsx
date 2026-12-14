@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { content, locales, site, type Locale } from "@/data/portfolio";
+import { LanguageLink } from "./LanguageLink";
 import { ThemeToggle } from "./ThemeToggle";
 import { ExternalLink } from "./ui";
 
@@ -17,11 +17,13 @@ export function Header({ locale }: { locale: Locale }) {
       <div className="container-page flex h-14 items-center justify-between gap-4">
         <a
           href="#top"
-          className="font-mono text-sm font-medium tracking-tight text-fg"
-          aria-label={site.name}
+          className="hit-44 font-mono text-sm font-medium tracking-tight text-fg"
         >
           {site.wordmark}
-          <span className="text-accent">_</span>
+          <span className="text-accent" aria-hidden>
+            _
+          </span>
+          <span className="sr-only"> ({site.name})</span>
         </a>
 
         <div className="flex items-center gap-1 sm:gap-2">
@@ -48,19 +50,18 @@ export function Header({ locale }: { locale: Locale }) {
               <span key={l} className="flex items-center">
                 {i > 0 && <span className="px-0.5 text-subtle" aria-hidden>|</span>}
                 {l === locale ? (
-                  <span aria-current="true" className="px-1.5 py-2 text-fg">
+                  <span aria-current="true" className="px-2 py-3 text-fg">
                     {l.toUpperCase()}
                   </span>
                 ) : (
-                  <Link
+                  <LanguageLink
                     href={`/${l}`}
-                    hrefLang={l}
                     lang={l}
-                    aria-label={c.a11y.switchLang}
-                    className="rounded px-1.5 py-2 text-subtle transition-colors hover:text-fg"
+                    label={`${l.toUpperCase()}: ${c.a11y.switchLang}`}
+                    className="rounded px-2.5 py-3 text-subtle transition-colors hover:text-fg"
                   >
                     {l.toUpperCase()}
-                  </Link>
+                  </LanguageLink>
                 )}
               </span>
             ))}
@@ -70,7 +71,7 @@ export function Header({ locale }: { locale: Locale }) {
 
           <ExternalLink
             href={site.cv[locale]}
-            className="ml-1 hidden h-8 items-center rounded-md border border-border-strong px-3 text-xs font-medium text-fg transition-colors hover:bg-surface-2 sm:inline-flex"
+            className="ml-1 hidden h-9 items-center rounded-md border border-border-strong px-3 text-xs font-medium text-fg transition-colors hover:bg-surface-2 sm:inline-flex"
           >
             {c.nav.cv}
           </ExternalLink>
@@ -79,16 +80,16 @@ export function Header({ locale }: { locale: Locale }) {
 
       {/* Mobile: anchor links on a second, scrollable row. */}
       <nav aria-label={c.a11y.primaryNav} className="border-t border-border md:hidden">
-        <ul className="container-page flex gap-1 overflow-x-auto py-1 [scrollbar-width:none]">
+        <ul className="container-page flex overflow-x-auto [scrollbar-width:none] min-[360px]:gap-1">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="block px-2 py-2 text-sm whitespace-nowrap text-muted hover:text-fg">
+              <a href={l.href} className="block px-1.5 py-3 text-sm whitespace-nowrap text-muted hover:text-fg min-[360px]:px-2">
                 {l.label}
               </a>
             </li>
           ))}
           <li className="ml-auto sm:hidden">
-            <ExternalLink href={site.cv[locale]} className="block px-2 py-2 text-sm font-medium text-fg">
+            <ExternalLink href={site.cv[locale]} className="block px-1.5 py-3 text-sm font-medium whitespace-nowrap text-fg min-[360px]:px-2">
               {c.nav.cv}
             </ExternalLink>
           </li>

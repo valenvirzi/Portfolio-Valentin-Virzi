@@ -5,7 +5,7 @@ export function About({ locale }: { locale: Locale }) {
   const c = content[locale].about;
 
   return (
-    <section aria-labelledby="about" className="container-page py-20 sm:py-28">
+    <section aria-labelledby="about" className="container-page pt-20 pb-14 sm:pt-28 sm:pb-20">
       <SectionHeading id="about" eyebrow={c.eyebrow} title={c.title} />
 
       <div className="grid gap-12 md:grid-cols-[180px_1fr] md:gap-8">

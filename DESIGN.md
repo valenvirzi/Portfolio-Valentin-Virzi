@@ -9,7 +9,7 @@ colors:
   ink-border-strong: "#2e2e33"
   ink-fg: "#f4f4f5"
   ink-muted: "#a1a1aa"
-  ink-subtle: "#71717a"
+  ink-subtle: "#86868f"
   signal-emerald: "#34d399"
   signal-emerald-ink: "#052e1c"
   paper-bg: "#fafafa"
@@ -144,7 +144,7 @@ Dark is the default and light is a full peer, toggled on `<html data-theme>`. Bo
 A zinc-neutral ramp in two themes, plus one emerald signal that changes depth between themes to keep AA contrast.
 
 ### Primary
-- **Signal Emerald** (#34d399 dark, Signal Emerald Deep #047857 light): the only accent. Use it for the primary button fill, the availability dot, the "in production" badge (on a 10% / 8% tint, `--accent-soft`), solution bullets, the live-demo arrow, the wordmark cursor `_`, and the focus ring (`--ring`, 55% / 50% alpha). Text on an emerald fill uses **Signal Emerald Ink** (#052e1c) in dark and white in light.
+- **Signal Emerald** (#34d399 dark, Signal Emerald Deep #047857 light): the only accent. Use it for the primary button fill, the availability dot, the "in production" badge (on a 10% / 8% tint, `--accent-soft`), solution bullets, the live-demo arrow, the wordmark cursor `_`, and the focus ring (`--ring`). Text on an emerald fill uses **Signal Emerald Ink** (#052e1c) in dark and white in light. The focus ring is translucent in dark (55%) but opaque emerald (#047857) in light, where a tint would fall under 3:1.
 
 ### Neutral
 - **Ink Background** (#0a0a0b) / **Paper Background** (#fafafa): page canvas (`--bg`), also the inside of browser frames.
@@ -154,7 +154,7 @@ A zinc-neutral ramp in two themes, plus one emerald signal that changes depth be
 - **Ink Border Strong** (#2e2e33) / **Paper Border Strong** (#d4d4d8): hovered cards, secondary buttons, window dots (`--border-strong`).
 - **Ink Foreground** (#f4f4f5) / **Paper Foreground** (#09090b): headings and primary text (`--fg`).
 - **Ink Muted** (#a1a1aa) / **Paper Muted** (#52525b): body copy, ledes, card descriptions (`--muted`).
-- **Subtle** (#71717a, both themes): mono eyebrows, metadata, timestamps, the address bar (`--subtle`).
+- **Ink Subtle** (#86868f) / **Paper Subtle** (#71717a): mono eyebrows, metadata, timestamps, the address bar (`--subtle`). Dark is lifted to #86868f so 11–12px labels clear 4.5:1 on every dark surface.
 
 ### Named Rules
 **The One Signal Rule.** Emerald means "this is live or this is the next step". If an element is neither, it is not emerald. There is no secondary accent.
@@ -167,7 +167,7 @@ A zinc-neutral ramp in two themes, plus one emerald signal that changes depth be
 **Mono:** Geist Mono (`--font-geist-mono`), falling back to `ui-monospace, SFMono-Regular`. The log's handwriting: eyebrows, tags, roles, dates, the wordmark, the address bar.
 
 ### Hierarchy
-- **Display** (600, 2.25rem mobile → 3.75rem ≥640px, tracking −0.025em, `text-balance`): the hero name, with the role on a second line in Muted.
+- **Display** (600, 2.25rem mobile → 3.75rem ≥640px, tracking −0.025em, `text-balance`): the hero name. The role sits beneath it one step down (1.875rem → 3rem) in Muted, so the name stays primary and the first project frame reaches the desktop fold.
 - **Headline** (600, 1.5rem → 1.875rem; contact title 1.875rem → 2.25rem): section titles.
 - **Title** (600, 1.125rem): project names.
 - **Body** (400, 1rem–1.125rem, leading 1.625, max ~42rem): hero lede and About paragraphs, in Muted.
@@ -180,7 +180,7 @@ A zinc-neutral ramp in two themes, plus one emerald signal that changes depth be
 
 ## Layout
 
-A single centered column, `container-page`: max-width 1040px, side padding 20px, rising to 32px at ≥640px. Sections stack vertically with 80px vertical padding (112px at ≥640px); full-bleed bands (Stack, footer) use a top and bottom border, with Stack sitting on `bg-surface/40`.
+A single centered column, `container-page`: max-width 1040px, side padding 20px, rising to 32px at ≥640px. Sections stack vertically with 80px vertical padding (112px at ≥640px), except where two paddings would meet: the hero hands off to Projects with a tight 24–32px + 48–56px seam so proof starts early; full-bleed bands (Stack, footer) use a top and bottom border, with Stack sitting on `bg-surface/40`.
 
 Section headers use a two-column grid at ≥768px: a 180px gutter for the mono eyebrow, then the title and intro (`max-w-xl`). About reuses the same 180px gutter so its text aligns with the headings.
 
@@ -214,6 +214,7 @@ Compact and quiet. Height 40px, horizontal padding 16px, 8px radius, 0.875rem me
 - **Ghost:** no fill, Muted text; on hover the fill goes to `surface-2` and the text to Foreground. Used for the footer LinkedIn and GitHub links.
 - **Icon:** a 40px square with a Surface fill, a `border` edge and Muted icon; on hover the border goes to `border-strong` and the icon to Foreground. Every icon button carries an `aria-label`.
 - **Focus (all):** a 2px `--ring` outline offset by 2px, global via `:focus-visible`.
+- **Touch:** controls are at least 40px; inline text links (Live demo, Source, More on GitHub, Back to top, the badge, the wordmark) carry the `hit-44` utility, an invisible 44×44 hit area that leaves layout untouched.
 
 ### Tags
 A mono chip: 0.72rem, a `surface-2` fill with a `border` edge, 6px radius, 2px × 8px padding, Muted text. Tags list tech stacks, always as an `<ul>` of `<li>`.
@@ -225,7 +226,7 @@ A full-radius Surface pill with a `border` edge and 0.75rem Muted text, led by a
 An `<article>` with a Surface fill, a `border` edge and a 12px radius, padded 16px (20px at ≥640px). On hover, its border goes to `border-strong`. Inside, in order: a **browser frame**, a mono role line (plus an emerald "in production" badge that links to production), the title, a summary, a `<dl>` with **Problem** and **Solution** (solution items get a 4px emerald bullet), stack tags, then links: "Live demo" (Foreground, emerald ↗) and "Source" (Muted, GitHub icon), or a locked "Private repo".
 
 ### Browser frame (signature)
-An 8px-radius frame with a 32px `surface-2` toolbar: three `border-strong` dots and a centered mono address bar showing the project domain. The screenshot sits in a 16:10 box (`object-cover object-top`). Without a screenshot, a dotted-grid wireframe stands in. On the featured card, an optional phone frame (27% width, aspect 390/844) overlaps the bottom-right, with padding reserved so it never covers the text.
+An 8px-radius frame with a 32px `surface-2` toolbar: three `border-strong` dots and a centered mono address bar showing the project domain. The screenshot sits in a 16:10 box (`object-cover object-top`). Without a screenshot, a dotted-grid wireframe stands in. On the featured card, an optional phone frame (27% width, aspect 390/844) overlaps the bottom-right, with padding reserved so it never covers the text. Below 640px the phone is hidden, because at that width it would be too small to read. The phone can hold a muted screen recording (`mobileVideo`) instead of a still. It plays only while on screen and never under reduced motion, and it carries a 32px pause/play button in the bottom-right corner. Without JS it shows the poster.
 
 ### Navigation
 A sticky 56px header. On the left, the mono wordmark `valentin.virzi` with an emerald `_`. On the right: anchor links (Muted → Foreground), a hairline divider, the `EN | ES` switch (the current language is plain Foreground text, the other a link with `hreflang`), the theme toggle (a 36px ghost square) and an outlined 32px "Resume" link.
@@ -242,6 +243,7 @@ A bottom-centered `role="status"` live region that is always mounted. When copy 
 - **Do** show proof in the browser frame: real 1600×1000 webp screenshots under 200 KB, with the information in the top 60%, using test data only.
 - **Do** keep cards flat: hairline `--border`, which goes to `--border-strong` on hover.
 - **Do** wrap all motion in `motion-safe:` or rely on the global reduced-motion override.
+- **Do** add `hit-44` to any text-sized link or pill, and keep real controls at 40px or more.
 - **Do** keep every string in `src/data/portfolio.ts` with EN and ES peers.
 
 ### Don't:

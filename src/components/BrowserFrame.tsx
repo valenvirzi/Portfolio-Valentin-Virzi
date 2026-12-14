@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PhoneVideo } from "./PhoneVideo";
 
 /**
  * 16:10 browser-chrome frame. Renders the screenshot when `image` is set,
@@ -10,27 +11,34 @@ export function BrowserFrame({
   domain,
   image,
   mobileImage,
+  mobileVideo,
+  videoLabels,
   alt,
   priority = false,
+  wide = false,
 }: {
   domain: string;
   image?: string;
   mobileImage?: string;
+  mobileVideo?: { src: string; poster: string };
+  videoLabels?: { pause: string; play: string };
   alt: string;
   priority?: boolean;
+  /** Full-row cards render the frame larger, so request a bigger image. */
+  wide?: boolean;
 }) {
   const browser = (
     <div className="min-w-0 overflow-hidden rounded-lg border border-border bg-bg">
       <div className="flex h-8 items-center gap-3 border-b border-border bg-surface-2 px-3" aria-hidden>
-        <div className="flex gap-1.5">
+        <div className="hidden gap-1.5 sm:flex">
           <span className="size-2.5 rounded-full bg-border-strong" />
           <span className="size-2.5 rounded-full bg-border-strong" />
           <span className="size-2.5 rounded-full bg-border-strong" />
         </div>
-        <div className="mx-auto min-w-0 max-w-[70%] truncate rounded bg-bg px-3 py-0.5 font-mono text-[0.68rem] text-subtle">
+        <div className="mx-auto min-w-0 max-w-full truncate rounded bg-bg px-3 py-0.5 font-mono text-[0.7rem] text-subtle sm:max-w-[70%]">
           {domain}
         </div>
-        <div className="w-[42px]" />
+        <div className="hidden w-[42px] sm:block" />
       </div>
 
       <div className="relative aspect-[16/10]">
@@ -39,7 +47,11 @@ export function BrowserFrame({
             src={image}
             alt={alt}
             fill
-            sizes="(min-width: 1040px) 560px, (min-width: 768px) 55vw, 100vw"
+            sizes={
+              wide
+                ? "(min-width: 1040px) 520px, (min-width: 768px) 52vw, 100vw"
+                : "(min-width: 1040px) 450px, (min-width: 768px) 45vw, 100vw"
+            }
             className="object-cover object-top"
             priority={priority}
           />
@@ -50,21 +62,32 @@ export function BrowserFrame({
     </div>
   );
 
-  if (!mobileImage) return browser;
+  if (!mobileImage && !mobileVideo) return browser;
 
   return (
     // Bottom/right padding reserves room for the phone so it never covers the card's text.
-    <div className="relative min-w-0 pr-[9%] pb-[14%]">
+    <div className="relative min-w-0 sm:pr-[9%] sm:pb-[14%]">
       {browser}
-      <div className="absolute right-0 bottom-0 w-[27%] rounded-[1.1rem] border border-border-strong bg-surface-2 p-[1.5%] shadow-2xl shadow-black/40">
+      <div className="absolute right-0 bottom-0 hidden w-[27%] sm:block rounded-[1.1rem] border border-border-strong bg-surface-2 p-[1.5%] shadow-2xl shadow-black/40">
         <div className="relative aspect-[390/844] overflow-hidden rounded-[0.85rem] bg-bg">
-          <Image
-            src={mobileImage}
-            alt=""
-            fill
-            sizes="(min-width: 1040px) 160px, 27vw"
-            className="object-cover object-top"
-          />
+          {mobileVideo ? (
+            <PhoneVideo
+              src={mobileVideo.src}
+              poster={mobileVideo.poster}
+              pauseLabel={videoLabels?.pause ?? "Pause video"}
+              playLabel={videoLabels?.play ?? "Play video"}
+            />
+          ) : (
+            mobileImage && (
+              <Image
+                src={mobileImage}
+                alt=""
+                fill
+                sizes="(min-width: 1040px) 150px, 27vw"
+                className="object-cover object-top"
+              />
+            )
+          )}
         </div>
       </div>
     </div>
