@@ -1,0 +1,83 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { PauseIcon, PlayIcon } from "./icons";
+
+/**
+ * Muted screen recording inside the phone frame. It only plays while on screen
+ * and never autoplays under prefers-reduced-motion; without JS the poster shows.
+ * The pause button covers WCAG 2.2.2 for motion that lasts longer than 5 seconds.
+ */
+export function PhoneVideo({
+  src,
+  poster,
+  pauseLabel,
+  playLabel,
+}: {
+  src: string;
+  poster: string;
+  pauseLabel: string;
+  playLabel: string;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || userPaused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, [userPaused]);
+
+  const toggle = () => {
+    const video = ref.current;
+    if (!video) return;
+    if (video.paused) {
+      setUserPaused(false);
+      video.play().catch(() => {});
+    } else {
+      setUserPaused(true);
+      video.pause();
+    }
+  };
+
+  const Icon = playing ? PauseIcon : PlayIcon;
+
+  return (
+    <>
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden
+        tabIndex={-1}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="absolute inset-0 size-full object-cover object-top"
+      />
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={playing ? pauseLabel : playLabel}
+        aria-pressed={!playing}
+        className="absolute right-1.5 bottom-1.5 inline-flex size-8 items-center justify-center rounded-full border border-border-strong bg-surface/90 text-fg backdrop-blur-sm transition-colors hover:bg-surface-2"
+      >
+        <Icon className="size-3.5" />
+      </button>
+    </>
+  );
+}

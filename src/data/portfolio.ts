@@ -39,13 +39,15 @@ export const site = {
 
 export type Project = {
   id: string;
-  title: string;
+  title: Localized;
   /** Shown in the fake browser address bar. */
   domain: string;
   /** Optional screenshot in /public (16:10, ~1600×1000, .webp). */
   image?: string;
   /** Optional phone screenshot (390×844 @2–3x, .webp). Shown overlapping the browser frame on wide cards. */
   mobileImage?: string;
+  /** Optional muted screen recording (MP4, ~30s) played in the phone frame; `mobileImage` stays the fallback. */
+  mobileVideo?: { src: string; poster: string };
   featured?: boolean;
   liveUrl?: string;
   /** Leave undefined for private repos — the card says so instead. */
@@ -62,11 +64,13 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "aceite-b2b",
-    title: "Aceite de Oliva — B2B Ordering",
+    title: { en: "Aceite de Oliva — B2B Ordering", es: "Aceite de Oliva — Pedidos B2B" },
     domain: "taking-buy-orders-app.vercel.app",
     // Screenshots come from a local seeded copy — test data only, no real customers or prices.
     image: "/projects/aceite-b2b.webp",
     mobileImage: "/projects/aceite-b2b-mobile.webp",
+    // Recorded from the public demo (fake data, resets nightly), never production.
+    mobileVideo: { src: "/projects/aceite-b2b-flow.mp4", poster: "/projects/aceite-b2b-flow-poster.webp" },
     featured: true,
     // Public demo: one-click role login, fake data, resets nightly. Production is login-only.
     liveUrl: "https://taking-buy-orders-app.vercel.app",
@@ -77,8 +81,8 @@ export const projects: Project[] = [
       es: "Proyecto para cliente · Full-stack",
     },
     summary: {
-      en: "Mobile-first wholesale ordering and delivery management for an olive oil distributor.",
-      es: "Pedidos mayoristas y gestión de entregas, mobile-first, para una distribuidora de aceite de oliva.",
+      en: "Mobile-first wholesale ordering and delivery management for an olive oil distributor, designed from six years working in wholesale sales myself.",
+      es: "Pedidos mayoristas y gestión de entregas, mobile-first, para una distribuidora de aceite de oliva, pensada desde mis seis años en ventas mayoristas.",
     },
     problem: {
       en: "Orders from supermarkets and distributors arrived by phone and chat, then were re-typed by hand — slow, error-prone and hard to track in the field.",
@@ -88,21 +92,20 @@ export const projects: Project[] = [
       en: [
         "Guided ordering flow sized for phones, so sales reps can place an order mid-visit.",
         "Single PostgreSQL-backed source of truth for clients, orders and delivery status.",
-        "Built from six years of first-hand experience running these exact wholesale routes.",
       ],
       es: [
         "Flujo de pedido guiado pensado para el celular, para cargar pedidos durante la visita.",
         "Una única fuente de verdad en PostgreSQL para clientes, pedidos y estado de entregas.",
-        "Diseñado a partir de seis años de experiencia directa en estas mismas rutas mayoristas.",
       ],
     },
   },
   {
     id: "devlife",
-    title: "DevLife — IT Career Simulator",
+    title: { en: "DevLife — IT Career Simulator", es: "DevLife — Simulador de carrera IT" },
     domain: "dev-life-sim.vercel.app",
+    image: "/projects/devlife.webp",
     liveUrl: "https://dev-life-sim.vercel.app",
-    stack: ["React", "TypeScript", "TanStack Router", "Chart.js", "i18next"],
+    stack: ["React", "TypeScript", "TanStack Router", "Zustand", "Recharts", "i18next"],
     role: { en: "Browser game · Frontend", es: "Juego web · Frontend" },
     summary: {
       en: "A bilingual browser game where you grow a career in tech, one decision at a time.",
@@ -115,20 +118,49 @@ export const projects: Project[] = [
     solution: {
       en: [
         "Typed, centralized game state separated from rendering.",
-        "Progression charts with Chart.js and type-safe routes with TanStack Router.",
+        "Progression charts with Recharts and type-safe routes with TanStack Router.",
         "Full EN/ES support with i18next.",
       ],
       es: [
         "Estado del juego tipado y centralizado, separado del render.",
-        "Gráficos de progreso con Chart.js y rutas type-safe con TanStack Router.",
+        "Gráficos de progreso con Recharts y rutas type-safe con TanStack Router.",
         "Soporte completo EN/ES con i18next.",
       ],
     },
   },
   {
+    id: "hybrid-commerce",
+    title: { en: "Hybrid B2B / B2C Commerce", es: "Comercio híbrido B2B / B2C" },
+    domain: "e-commerce-b2b-seafood.vercel.app",
+    image: "/projects/hybrid-commerce.webp",
+    liveUrl: "https://e-commerce-b2b-seafood.vercel.app",
+    sourceUrl: "https://github.com/valenvirzi/e-commerce-b2b-seafood",
+    stack: ["Next.js", "TypeScript", "Zustand", "Tailwind CSS"],
+    role: { en: "Frontend · In progress", es: "Frontend · En desarrollo" },
+    summary: {
+      en: "A seafood storefront prototype where one catalog serves both retail and wholesale pricing.",
+      es: "Prototipo de tienda de pescados y mariscos donde un solo catálogo sirve precios minoristas y mayoristas.",
+    },
+    problem: {
+      en: "Small distributors often run two separate shops — one for the public, one for trade clients.",
+      es: "Muchas distribuidoras manejan dos tiendas separadas: una para el público y otra para mayoristas.",
+    },
+    solution: {
+      en: [
+        "One typed catalog: each product carries a per-kilo retail price and a cheaper pack price, with the discount computed on the card.",
+        "Cart state in Zustand; checkout and an inventory admin are next on the public roadmap.",
+      ],
+      es: [
+        "Un catálogo tipado: cada producto tiene precio minorista por kilo y un precio por bulto más barato, con el descuento calculado en la tarjeta.",
+        "Estado del carrito con Zustand; el checkout y un panel de inventario son los próximos pasos del roadmap público.",
+      ],
+    },
+  },
+  {
     id: "loadup",
-    title: "LoadUp — Plate Calculator",
+    title: { en: "LoadUp — Plate Calculator", es: "LoadUp — Calculadora de discos" },
     domain: "load-up-valentin-virzi.vercel.app",
+    image: "/projects/loadup.webp",
     liveUrl: "https://load-up-valentin-virzi.vercel.app",
     sourceUrl: "https://github.com/valenvirzi/Load-Up",
     stack: ["React", "TypeScript", "Zustand", "Tailwind CSS", "Vite"],
@@ -149,34 +181,6 @@ export const projects: Project[] = [
       es: [
         "Desglose visual de discos por lado para cualquier peso objetivo.",
         "Historial de entrenamientos persistido localmente con Zustand, sin cuenta.",
-      ],
-    },
-  },
-  {
-    id: "hybrid-commerce",
-    title: "Hybrid B2B / B2C Commerce",
-    domain: "e-commerce-b2b-seafood.vercel.app",
-    liveUrl: "https://e-commerce-b2b-seafood.vercel.app",
-    sourceUrl: "https://github.com/valenvirzi/e-commerce-b2b-seafood",
-    // TODO: confirm against the repo — its package.json currently lists Next.js, Zustand and Tailwind only.
-    stack: ["Next.js", "TypeScript", "Auth.js", "Zustand", "Recharts"],
-    role: { en: "Full-stack · E-commerce", es: "Full-stack · E-commerce" },
-    summary: {
-      en: "One storefront serving retail shoppers and wholesale accounts with different prices.",
-      es: "Una sola tienda para clientes minoristas y cuentas mayoristas, con precios distintos.",
-    },
-    problem: {
-      en: "Small distributors often run two separate shops — one for the public, one for trade clients.",
-      es: "Muchas distribuidoras manejan dos tiendas separadas: una para el público y otra para mayoristas.",
-    },
-    solution: {
-      en: [
-        "Role-based routing and tiered pricing from a single catalog.",
-        "Sales analytics dashboard for the business owner.",
-      ],
-      es: [
-        "Ruteo por rol y precios escalonados desde un único catálogo.",
-        "Dashboard de ventas para el dueño del negocio.",
       ],
     },
   },
@@ -254,7 +258,11 @@ type Content = {
     live: string;
     source: string;
     privateRepo: string;
+    pauseVideo: string;
+    playVideo: string;
     featured: string;
+    productionNote: string;
+    stackLabel: string;
     more: string;
   };
   stack: { eyebrow: string; title: string; intro: string };
@@ -276,7 +284,7 @@ export const content: Record<Locale, Content> = {
         "Full-stack and frontend developer in Buenos Aires building practical web apps with React, Next.js, TypeScript and PostgreSQL. Open to frontend and full-stack roles.",
       ogLocale: "en_US",
     },
-    nav: { projects: "Projects", stack: "Stack", about: "About", contact: "Contact", cv: "Resume" },
+    nav: { projects: "Projects", stack: "Stack", about: "About", contact: "Contact", cv: "CV" },
     a11y: {
       skip: "Skip to content",
       switchLang: "Ver en español",
@@ -288,7 +296,7 @@ export const content: Record<Locale, Content> = {
     hero: {
       status: "Available for Frontend & Full-Stack roles",
       role: "Full-Stack & Frontend Web Developer",
-      lede: "I build practical, user-focused web applications with React, Next.js, TypeScript and PostgreSQL — pairing clean frontend craft with six years of real-world B2B business experience.",
+      lede: "I build web apps with React, Next.js, TypeScript and PostgreSQL. Most recently: a B2B ordering platform for an olive oil distributor, now in early adoption, shaped by six years working in wholesale sales and B2B logistics.",
       ctaProjects: "View projects",
       ctaCv: "Download CV",
       copyEmail: "Copy email",
@@ -298,13 +306,17 @@ export const content: Record<Locale, Content> = {
     projects: {
       eyebrow: "01 — Projects",
       title: "Selected work",
-      intro: "Real problems, shipped. Each one started with a workflow that was slower or harder than it needed to be.",
+      intro: "From a client app in production to a prototype in progress: each card says what it solves and where it stands.",
       problem: "Problem",
       solution: "Solution",
       live: "Live demo",
       source: "Source",
       privateRepo: "Private repo",
+      pauseVideo: "Pause the ordering demo video",
+      playVideo: "Play the ordering demo video",
       featured: "In production",
+      productionNote: "login only",
+      stackLabel: "Tech stack",
       more: "More on GitHub",
     },
     stack: {
@@ -323,7 +335,7 @@ export const content: Record<Locale, Content> = {
       timeline: [
         { when: "2024 — Now", what: "Web Developer Degree", where: "Universidad Nacional de La Matanza (UNLaM)" },
         { when: "2023 — 2025", what: "Full-Stack Web Development", where: "Coderhouse · React, JavaScript, Backend" },
-        { when: "Languages", what: "Spanish (native) · English (C1/B2)", where: "Cambridge First Certificate (FCE)" },
+        { when: "Languages", what: "Spanish (native) · English (C1)", where: "Cambridge First Certificate (FCE), Grade A" },
       ],
     },
     contact: {
@@ -337,7 +349,7 @@ export const content: Record<Locale, Content> = {
 
   es: {
     meta: {
-      title: "Valentín Virzi — Desarrollador Web Full-Stack & Frontend",
+      title: "Valentín Virzi — Desarrollador Web Full-Stack y Frontend",
       description:
         "Desarrollador full-stack y frontend en Buenos Aires. Construyo aplicaciones web prácticas con React, Next.js, TypeScript y PostgreSQL. Disponible para roles frontend y full-stack.",
       ogLocale: "es_AR",
@@ -353,8 +365,8 @@ export const content: Record<Locale, Content> = {
     },
     hero: {
       status: "Disponible para roles Frontend y Full-Stack",
-      role: "Desarrollador Web Full-Stack & Frontend",
-      lede: "Construyo aplicaciones web prácticas y centradas en el usuario con React, Next.js, TypeScript y PostgreSQL — combinando un frontend prolijo con seis años de experiencia real en negocios B2B.",
+      role: "Desarrollador Web Full-Stack y Frontend",
+      lede: "Construyo aplicaciones web con React, Next.js, TypeScript y PostgreSQL. Lo más reciente: una plataforma de pedidos B2B para una distribuidora de aceite de oliva, ya en uso en etapa inicial, pensada desde seis años de trabajo en ventas mayoristas y logística B2B.",
       ctaProjects: "Ver proyectos",
       ctaCv: "Descargar CV",
       copyEmail: "Copiar email",
@@ -364,13 +376,17 @@ export const content: Record<Locale, Content> = {
     projects: {
       eyebrow: "01 — Proyectos",
       title: "Trabajos seleccionados",
-      intro: "Problemas reales, resueltos y publicados. Cada uno empezó con un proceso más lento o difícil de lo necesario.",
+      intro: "Desde una app para un cliente en producción hasta un prototipo en desarrollo: cada tarjeta dice qué resuelve y en qué estado está.",
       problem: "Problema",
       solution: "Solución",
       live: "Ver demo",
       source: "Código",
       privateRepo: "Repo privado",
+      pauseVideo: "Pausar el video de la demo de pedidos",
+      playVideo: "Reproducir el video de la demo de pedidos",
       featured: "En producción",
+      productionNote: "acceso con login",
+      stackLabel: "Tecnologías",
       more: "Más en GitHub",
     },
     stack: {
@@ -382,19 +398,19 @@ export const content: Record<Locale, Content> = {
       eyebrow: "03 — Sobre mí",
       title: "De las rutas mayoristas a las apps web",
       body: [
-        "Estoy cursando la Tecnicatura en Desarrollo Web en la Universidad Nacional de La Matanza (UNLaM), complementada con una especialización full-stack en Coderhouse.",
+        "Estoy cursando la Tecnicatura Universitaria en Desarrollo Web en la Universidad Nacional de La Matanza (UNLaM), complementada con una especialización full-stack en Coderhouse.",
         "Antes del software trabajé más de 6 años en ventas mayoristas, gestión de cuentas y logística B2B. Ahí aprendí a hacerme cargo de los resultados, a hablar con clientes y a detectar los cuellos de botella operativos que el buen software debería eliminar — que es justamente lo que construyo hoy.",
       ],
       timelineLabel: "Formación y certificaciones",
       timeline: [
-        { when: "2024 — Hoy", what: "Tecnicatura en Desarrollo Web", where: "Universidad Nacional de La Matanza (UNLaM)" },
+        { when: "2024 — Hoy", what: "Tecnicatura Universitaria en Desarrollo Web", where: "Universidad Nacional de La Matanza (UNLaM)" },
         { when: "2023 — 2025", what: "Desarrollo Web Full-Stack", where: "Coderhouse · React, JavaScript, Backend" },
-        { when: "Idiomas", what: "Español (nativo) · Inglés (C1/B2)", where: "Cambridge First Certificate (FCE)" },
+        { when: "Idiomas", what: "Español (nativo) · Inglés (C1)", where: "Cambridge First Certificate (FCE), Grade A" },
       ],
     },
     contact: {
       eyebrow: "04 — Contacto",
-      title: "¿Buscás un desarrollador frontend o full-stack junior que entregue?",
+      title: "¿Buscás un desarrollador frontend o full-stack junior que ponga proyectos en producción?",
       body: "Respondo en menos de un día. El email es lo más rápido; LinkedIn también funciona.",
       email: "Enviar un email",
       rights: "Hecho con Next.js y Tailwind CSS.",

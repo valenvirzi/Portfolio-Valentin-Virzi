@@ -23,7 +23,7 @@ export function ThemeToggle({ toLight, toDark }: { toLight: string; toDark: stri
     <button
       type="button"
       onClick={toggle}
-      className="group inline-flex size-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-fg"
+      className="group inline-flex size-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-fg"
     >
       <SunIcon className="in-data-[theme=light]:hidden" />
       <MoonIcon className="hidden in-data-[theme=light]:block" />

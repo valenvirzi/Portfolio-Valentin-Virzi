@@ -7,7 +7,7 @@ export function Hero({ locale }: { locale: Locale }) {
   const c = content[locale].hero;
 
   return (
-    <section aria-labelledby="hero-title" className="container-page pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <section aria-labelledby="hero-title" className="container-page pt-12 pb-6 sm:pt-16 sm:pb-8">
       <p className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
         <span className="relative flex size-2" aria-hidden>
           <span className="absolute inline-flex size-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
@@ -18,12 +18,12 @@ export function Hero({ locale }: { locale: Locale }) {
 
       <h1 id="hero-title" className="mt-8 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
         {site.name}
-        <span className="mt-2 block text-muted sm:mt-3">{c.role}</span>
+        <span className="mt-2 block text-3xl text-muted sm:mt-3 sm:text-5xl">{c.role}</span>
       </h1>
 
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted">{c.lede}</p>
 
-      <div className="mt-10 flex flex-wrap items-center gap-3">
+      <div className="mt-8 flex flex-wrap items-center gap-3">
         <a href="#projects" className={`${buttonStyles.base} ${buttonStyles.primary}`}>
           {c.ctaProjects}
           <ArrowRightIcon />
@@ -46,7 +46,7 @@ export function Hero({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <p className="mt-10 font-mono text-xs text-subtle">{c.location}</p>
+      <p className="mt-8 font-mono text-xs text-subtle">{c.location}</p>
     </section>
   );
 }

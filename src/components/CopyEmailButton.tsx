@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { CheckIcon, CopyIcon } from "./icons";
 import { buttonStyles } from "./ui";
 
@@ -10,6 +10,7 @@ type Props = {
   copiedLabel: string;
   /** "icon" renders a square icon button; "button" shows the label. */
   variant?: "icon" | "button";
+  className?: string;
 };
 
 async function writeClipboard(text: string) {
@@ -29,13 +30,18 @@ async function writeClipboard(text: string) {
   el.remove();
 }
 
-export function CopyEmailButton({ email, label, copiedLabel, variant = "button" }: Props) {
+/**
+ * A mailto link that copies the address instead when JS and the clipboard are
+ * available, so it still does something useful without JavaScript.
+ */
+export function CopyEmailButton({ email, label, copiedLabel, variant = "button", className = "" }: Props) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const onClick = async () => {
+  const onClick = async (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
     try {
       await writeClipboard(email);
       setCopied(true);
@@ -51,24 +57,27 @@ export function CopyEmailButton({ email, label, copiedLabel, variant = "button" 
   return (
     <>
       {variant === "icon" ? (
-        <button
-          type="button"
+        <a
+          href={`mailto:${email}`}
+          role="button"
           onClick={onClick}
-          className={buttonStyles.icon}
+          className={`${buttonStyles.icon} ${className}`}
           aria-label={`${label}: ${email}`}
           title={email}
         >
           <Icon className={copied ? "text-accent" : undefined} />
-        </button>
+        </a>
       ) : (
-        <button
-          type="button"
+        <a
+          href={`mailto:${email}`}
+          role="button"
           onClick={onClick}
-          className={`${buttonStyles.base} ${buttonStyles.secondary} font-mono text-[0.8rem]`}
+          aria-label={`${label}: ${email}`}
+          className={`${buttonStyles.base} ${buttonStyles.secondary} font-mono ${className}`}
         >
           <Icon className={copied ? "text-accent" : "text-subtle"} />
           <span>{email}</span>
-        </button>
+        </a>
       )}
 
       {/* Toast — always mounted so screen readers pick up the change. */}
