@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T04:53:47.122139+00:00",
+  "title": "Design System: Valentín Virzi — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "signal-emerald": {
+        "role": "primary",
+        "displayName": "Signal Emerald",
+        "canonical": "#34d399",
+        "cssVar": "--accent (dark)",
+        "tonalRamp": [
+          "#022c22",
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#34d399",
+          "#d1fae5"
+        ]
+      },
+      "signal-emerald-deep": {
+        "role": "primary",
+        "displayName": "Signal Emerald Deep",
+        "canonical": "#047857",
+        "cssVar": "--accent (light)",
+        "tonalRamp": [
+          "#022c22",
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#34d399",
+          "#d1fae5"
+        ]
+      },
+      "signal-emerald-ink": {
+        "role": "primary",
+        "displayName": "Signal Emerald Ink",
+        "canonical": "#052e1c",
+        "cssVar": "--accent-fg (dark)"
+      },
+      "ink-bg": {
+        "role": "neutral",
+        "displayName": "Ink Background",
+        "canonical": "#0a0a0b",
+        "cssVar": "--bg",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#111113",
+          "#17171a",
+          "#222226",
+          "#2e2e33",
+          "#71717a",
+          "#a1a1aa",
+          "#f4f4f5"
+        ]
+      },
+      "ink-surface": {
+        "role": "neutral",
+        "displayName": "Ink Surface",
+        "canonical": "#111113",
+        "cssVar": "--surface"
+      },
+      "ink-surface-raised": {
+        "role": "neutral",
+        "displayName": "Ink Surface Raised",
+        "canonical": "#17171a",
+        "cssVar": "--surface-2"
+      },
+      "ink-border": {
+        "role": "neutral",
+        "displayName": "Ink Border",
+        "canonical": "#222226",
+        "cssVar": "--border"
+      },
+      "ink-border-strong": {
+        "role": "neutral",
+        "displayName": "Ink Border Strong",
+        "canonical": "#2e2e33",
+        "cssVar": "--border-strong"
+      },
+      "ink-fg": {
+        "role": "neutral",
+        "displayName": "Ink Foreground",
+        "canonical": "#f4f4f5",
+        "cssVar": "--fg"
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#a1a1aa",
+        "cssVar": "--muted"
+      },
+      "ink-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle",
+        "canonical": "#71717a",
+        "cssVar": "--subtle"
+      },
+      "paper-bg": {
+        "role": "neutral",
+        "displayName": "Paper Background",
+        "canonical": "#fafafa",
+        "cssVar": "--bg (light)",
+        "tonalRamp": [
+          "#09090b",
+          "#52525b",
+          "#71717a",
+          "#d4d4d8",
+          "#e4e4e7",
+          "#f4f4f5",
+          "#fafafa",
+          "#ffffff"
+        ]
+      },
+      "paper-surface": {
+        "role": "neutral",
+        "displayName": "Paper Surface",
+        "canonical": "#ffffff",
+        "cssVar": "--surface (light)"
+      },
+      "paper-surface-raised": {
+        "role": "neutral",
+        "displayName": "Paper Surface Raised",
+        "canonical": "#f4f4f5",
+        "cssVar": "--surface-2 (light)"
+      },
+      "paper-border": {
+        "role": "neutral",
+        "displayName": "Paper Border",
+        "canonical": "#e4e4e7",
+        "cssVar": "--border (light)"
+      },
+      "paper-border-strong": {
+        "role": "neutral",
+        "displayName": "Paper Border Strong",
+        "canonical": "#d4d4d8",
+        "cssVar": "--border-strong (light)"
+      },
+      "paper-fg": {
+        "role": "neutral",
+        "displayName": "Paper Foreground",
+        "canonical": "#09090b",
+        "cssVar": "--fg (light)"
+      },
+      "paper-muted": {
+        "role": "neutral",
+        "displayName": "Paper Muted",
+        "canonical": "#52525b",
+        "cssVar": "--muted (light)"
+      },
+      "paper-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle",
+        "canonical": "#71717a",
+        "cssVar": "--subtle (light)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name and role only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and the contact title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Hero lede and About paragraphs."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Card copy, buttons, timeline."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mono eyebrows, dt terms, dates, metadata."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Stack chips and project role lines."
+      }
+    },
+    "shadows": [
+      {
+        "name": "toast",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.2), 0 4px 6px -4px rgb(0 0 0 / 0.2)",
+        "purpose": "Copy-email toast only."
+      },
+      {
+        "name": "phone-overlay",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.4)",
+        "purpose": "Phone frame overlapping the featured browser frame."
+      }
+    ],
+    "motion": [
+      {
+        "name": "color-fast",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Button and link color changes."
+      },
+      {
+        "name": "card-border",
+        "value": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Card border on hover; toast fade/rise."
+      },
+      {
+        "name": "status-ping",
+        "value": "ping 1s cubic-bezier(0, 0, 0.2, 1) infinite",
+        "purpose": "Availability dot; motion-safe only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "container",
+        "value": "1040px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one next step per view: View projects, Send an email.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">View projects <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;font:500 14px/1 var(--font-sans,system-ui);border:0;cursor:pointer;transition:all .15s}.ds-btn-primary{background:var(--accent,#34d399);color:var(--accent-fg,#052e1c)}.ds-btn-primary:hover{opacity:.9}.ds-btn:focus-visible{outline:2px solid var(--ring,rgb(52 211 153/.55));outline-offset:2px}.ds-btn-primary:active{opacity:.8}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Download CV, copy email.",
+      "html": "<button class=\"ds-btn2\">Download CV</button>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;font:500 14px/1 system-ui;background:var(--surface,#111113);color:var(--fg,#f4f4f5);border:1px solid var(--border-strong,#2e2e33);cursor:pointer;transition:all .15s}.ds-btn2:hover{border-color:var(--subtle,#71717a);background:var(--surface-2,#17171a)}.ds-btn2:focus-visible{outline:2px solid var(--ring,rgb(52 211 153/.55));outline-offset:2px}.ds-btn2:active{background:var(--border,#222226)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Footer social links.",
+      "html": "<a class=\"ds-ghost\" href=\"#\">LinkedIn</a>",
+      "css": ".ds-ghost{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:8px;font:500 14px/1 system-ui;color:var(--muted,#a1a1aa);text-decoration:none;transition:all .15s}.ds-ghost:hover{background:var(--surface-2,#17171a);color:var(--fg,#f4f4f5)}.ds-ghost:focus-visible{outline:2px solid var(--ring,rgb(52 211 153/.55));outline-offset:2px}.ds-ghost:active{background:var(--border,#222226)}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "GitHub, LinkedIn, copy email in the hero.",
+      "html": "<button class=\"ds-icon\" aria-label=\"Copy email\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg></button>",
+      "css": ".ds-icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:var(--surface,#111113);color:var(--muted,#a1a1aa);border:1px solid var(--border,#222226);cursor:pointer;transition:all .15s}.ds-icon:hover{border-color:var(--border-strong,#2e2e33);color:var(--fg,#f4f4f5)}.ds-icon:focus-visible{outline:2px solid var(--ring,rgb(52 211 153/.55));outline-offset:2px}.ds-icon:active{background:var(--surface-2,#17171a)}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Mono tech-stack chip.",
+      "html": "<ul class=\"ds-tags\"><li class=\"ds-tag\">Next.js</li><li class=\"ds-tag\">TypeScript</li></ul>",
+      "css": ".ds-tags{display:flex;gap:6px;list-style:none;padding:0;margin:0}.ds-tag{border:1px solid var(--border,#222226);background:var(--surface-2,#17171a);color:var(--muted,#a1a1aa);border-radius:6px;padding:2px 8px;font:400 11.5px/20px var(--font-mono,ui-monospace,monospace)}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Availability pill with a pinging emerald dot.",
+      "html": "<p class=\"ds-pill\"><span class=\"ds-dot\"></span>Available for Frontend &amp; Full-Stack roles</p>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:10px;margin:0;border:1px solid var(--border,#222226);background:var(--surface,#111113);color:var(--muted,#a1a1aa);border-radius:9999px;padding:4px 12px;font:400 12px/1.33 system-ui}.ds-dot{width:8px;height:8px;border-radius:9999px;background:var(--accent,#34d399);box-shadow:0 0 0 0 rgb(52 211 153/.6);animation:ds-ping 1.5s ease-out infinite}@keyframes ds-ping{to{box-shadow:0 0 0 6px rgb(52 211 153/0)}}@media (prefers-reduced-motion:reduce){.ds-dot{animation:none}}"
+    },
+    {
+      "name": "Browser Frame",
+      "kind": "custom",
+      "refersTo": "browser-frame",
+      "description": "16:10 frame with toolbar and address bar holding a project screenshot.",
+      "html": "<div class=\"ds-frame\"><div class=\"ds-bar\"><i></i><i></i><i></i><span>dev-life-sim.vercel.app</span></div><div class=\"ds-shot\"></div></div>",
+      "css": ".ds-frame{border:1px solid var(--border,#222226);border-radius:8px;overflow:hidden;background:var(--bg,#0a0a0b);width:360px}.ds-bar{height:32px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--surface-2,#17171a);border-bottom:1px solid var(--border,#222226)}.ds-bar i{width:10px;height:10px;border-radius:9999px;background:var(--border-strong,#2e2e33)}.ds-bar span{margin:0 auto;background:var(--bg,#0a0a0b);border-radius:4px;padding:1px 12px;font:400 10.9px/1.4 var(--font-mono,ui-monospace,monospace);color:var(--subtle,#71717a)}.ds-shot{aspect-ratio:16/10;background-image:radial-gradient(var(--border-strong,#2e2e33) 1px,transparent 1px);background-size:14px 14px}"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Proof-first case study card: frame, role, title, problem/solution, stack, links.",
+      "html": "<article class=\"ds-card\"><p class=\"ds-role\">Client project · Full-stack <span class=\"ds-badge\">In production ↗</span></p><h3>Aceite de Oliva — B2B Ordering</h3><p class=\"ds-sum\">Mobile-first wholesale ordering for an olive oil distributor.</p><dl><dt>Problem</dt><dd>Orders arrived by phone and chat and were re-typed by hand.</dd></dl><a href=\"#\">Live demo <span class=\"ds-arrow\">↗</span></a></article>",
+      "css": ".ds-card{max-width:420px;border:1px solid var(--border,#222226);background:var(--surface,#111113);border-radius:12px;padding:20px;color:var(--fg,#f4f4f5);font-family:system-ui;transition:border-color .2s}.ds-card:hover{border-color:var(--border-strong,#2e2e33)}.ds-role{margin:0;font:400 11.5px/1.5 var(--font-mono,ui-monospace,monospace);color:var(--subtle,#71717a)}.ds-badge{margin-left:10px;border:1px solid rgb(52 211 153/.3);background:var(--accent-soft,rgb(52 211 153/.1));color:var(--accent,#34d399);border-radius:9999px;padding:0 8px}.ds-card h3{margin:8px 0 6px;font-size:18px;font-weight:600;letter-spacing:-.025em}.ds-sum,.ds-card dd{margin:0;font-size:14px;line-height:1.625;color:var(--muted,#a1a1aa)}.ds-card dl{margin:16px 0}.ds-card dt{font:400 11.2px/1.5 var(--font-mono,ui-monospace,monospace);letter-spacing:.025em;text-transform:uppercase;color:var(--subtle,#71717a)}.ds-card a{font-size:14px;font-weight:500;color:var(--fg,#f4f4f5);text-decoration:none;text-underline-offset:4px}.ds-card a:hover{text-decoration:underline}.ds-card a:focus-visible{outline:2px solid var(--ring,rgb(52 211 153/.55));outline-offset:2px;border-radius:6px}.ds-arrow{color:var(--accent,#34d399)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Shipping Log",
+    "overview": "The site reads like a well-kept log of shipped work: each entry is dated, labelled and points at something you can open. Proof sits in the foreground (real screenshots in browser frames, live and source links, the CV), and the chrome around it stays as quiet as a terminal. Monospace labels number the sections (`01 — Projects`) and caption the evidence; Geist sans carries the reading. Nothing decorates for its own sake.\n\nRestraint is the voice. A single emerald signal marks what is live or actionable (the availability dot, the primary action, the \"live demo\" arrow, the \"in production\" badge) and appears nowhere else. Depth comes from stepping between near-black surfaces separated by hairline borders, not from shadows or gradients. Motion is limited to color transitions and a single pulsing status dot, and it switches off under `prefers-reduced-motion`.\n\nDark is the default and light is a full peer, toggled on `<html data-theme>`. Both themes resolve from the same semantic tokens in `src/app/globals.css`, so components never name a raw color. The site rejects skill bars, ratings, testimonial carousels, invented metrics, hero illustrations, glassy gradients and heavy scroll animation.",
+    "keyCharacteristics": [
+      "Near-black tonal layering with hairline borders; light theme mirrors it on zinc paper.",
+      "One accent, emerald, reserved for \"live / go / available\".",
+      "Geist for reading, Geist Mono for labels, tags, eyebrows and metadata.",
+      "Proof-first cards: a 16:10 browser frame, then problem → solution → stack → links.",
+      "1040px single-column page with a 180px label gutter on section headers."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Emerald means \"this is live or this is the next step\". If an element is neither, it is not emerald. There is no secondary accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token-Only Rule",
+        "body": "Components use the semantic utilities (`bg-surface`, `text-muted`, `border-border` …), never hex values or Tailwind palette colors, so both themes stay in lockstep.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono-Means-Metadata Rule",
+        "body": "Monospace is for labels, data and captions only, never for a sentence a visitor has to read.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Log Rule",
+        "body": "If it scrolls with the page, it has no shadow. Only overlays (toasts, the overlapping phone) may cast one.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** reference semantic tokens (`bg-surface`, `text-muted`, `border-border`, `text-accent`), and add a new color as a token in both `:root` and `[data-theme=\"light\"]` first.",
+      "**Do** keep emerald for live, available and next-step signals: one primary button per view.",
+      "**Do** caption with Geist Mono at 0.7–0.75rem in `--subtle`, uppercase with 0.025em tracking for eyebrows and terms.",
+      "**Do** show proof in the browser frame: real 1600×1000 webp screenshots under 200 KB, with the information in the top 60%, using test data only.",
+      "**Do** keep cards flat: hairline `--border`, which goes to `--border-strong` on hover.",
+      "**Do** wrap all motion in `motion-safe:` or rely on the global reduced-motion override.",
+      "**Do** keep every string in `src/data/portfolio.ts` with EN and ES peers."
+    ],
+    "donts": [
+      "**Don't** add a second accent color, gradients, glows or colored shadows.",
+      "**Don't** add skill bars, percentages, ratings, testimonial blocks or invented metrics (see PRODUCT.md).",
+      "**Don't** put shadows on cards or sections. Shadows belong to overlays only.",
+      "**Don't** set sentences in monospace or headings in mono.",
+      "**Don't** use raw Tailwind palette colors (`text-emerald-400`, `bg-zinc-900`) in components.",
+      "**Don't** add scroll-triggered reveal animations or parallax.",
+      "**Don't** exceed a 12px radius on containers, or use pills for anything other than status."
+    ]
+  }
+}
