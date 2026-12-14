@@ -101,8 +101,9 @@ export const projects: Project[] = [
     id: "devlife",
     title: "DevLife — IT Career Simulator",
     domain: "dev-life-sim.vercel.app",
+    image: "/projects/devlife.webp",
     liveUrl: "https://dev-life-sim.vercel.app",
-    stack: ["React", "TypeScript", "TanStack Router", "Chart.js", "i18next"],
+    stack: ["React", "TypeScript", "TanStack Router", "Zustand", "Recharts", "i18next"],
     role: { en: "Browser game · Frontend", es: "Juego web · Frontend" },
     summary: {
       en: "A bilingual browser game where you grow a career in tech, one decision at a time.",
@@ -115,12 +116,12 @@ export const projects: Project[] = [
     solution: {
       en: [
         "Typed, centralized game state separated from rendering.",
-        "Progression charts with Chart.js and type-safe routes with TanStack Router.",
+        "Progression charts with Recharts and type-safe routes with TanStack Router.",
         "Full EN/ES support with i18next.",
       ],
       es: [
         "Estado del juego tipado y centralizado, separado del render.",
-        "Gráficos de progreso con Chart.js y rutas type-safe con TanStack Router.",
+        "Gráficos de progreso con Recharts y rutas type-safe con TanStack Router.",
         "Soporte completo EN/ES con i18next.",
       ],
     },
@@ -129,6 +130,7 @@ export const projects: Project[] = [
     id: "loadup",
     title: "LoadUp — Plate Calculator",
     domain: "load-up-valentin-virzi.vercel.app",
+    image: "/projects/loadup.webp",
     liveUrl: "https://load-up-valentin-virzi.vercel.app",
     sourceUrl: "https://github.com/valenvirzi/Load-Up",
     stack: ["React", "TypeScript", "Zustand", "Tailwind CSS", "Vite"],
@@ -156,14 +158,14 @@ export const projects: Project[] = [
     id: "hybrid-commerce",
     title: "Hybrid B2B / B2C Commerce",
     domain: "e-commerce-b2b-seafood.vercel.app",
+    image: "/projects/hybrid-commerce.webp",
     liveUrl: "https://e-commerce-b2b-seafood.vercel.app",
     sourceUrl: "https://github.com/valenvirzi/e-commerce-b2b-seafood",
-    // TODO: confirm against the repo — its package.json currently lists Next.js, Zustand and Tailwind only.
-    stack: ["Next.js", "TypeScript", "Auth.js", "Zustand", "Recharts"],
-    role: { en: "Full-stack · E-commerce", es: "Full-stack · E-commerce" },
+    stack: ["Next.js", "TypeScript", "Zustand", "Tailwind CSS"],
+    role: { en: "Frontend · In progress", es: "Frontend · En desarrollo" },
     summary: {
-      en: "One storefront serving retail shoppers and wholesale accounts with different prices.",
-      es: "Una sola tienda para clientes minoristas y cuentas mayoristas, con precios distintos.",
+      en: "A seafood storefront prototype where one catalog serves both retail and wholesale pricing.",
+      es: "Prototipo de tienda de pescados y mariscos donde un solo catálogo sirve precios minoristas y mayoristas.",
     },
     problem: {
       en: "Small distributors often run two separate shops — one for the public, one for trade clients.",
@@ -171,12 +173,12 @@ export const projects: Project[] = [
     },
     solution: {
       en: [
-        "Role-based routing and tiered pricing from a single catalog.",
-        "Sales analytics dashboard for the business owner.",
+        "One typed catalog: each product carries a per-kilo retail price and a cheaper pack price, with the discount computed on the card.",
+        "Cart state in Zustand; checkout and an inventory admin are next on the public roadmap.",
       ],
       es: [
-        "Ruteo por rol y precios escalonados desde un único catálogo.",
-        "Dashboard de ventas para el dueño del negocio.",
+        "Un catálogo tipado: cada producto tiene precio minorista por kilo y un precio por bulto más barato, con el descuento calculado en la tarjeta.",
+        "Estado del carrito con Zustand; el checkout y un panel de inventario son los próximos pasos del roadmap público.",
       ],
     },
   },
@@ -382,12 +384,12 @@ export const content: Record<Locale, Content> = {
       eyebrow: "03 — Sobre mí",
       title: "De las rutas mayoristas a las apps web",
       body: [
-        "Estoy cursando la Tecnicatura en Desarrollo Web en la Universidad Nacional de La Matanza (UNLaM), complementada con una especialización full-stack en Coderhouse.",
+        "Estoy cursando la Tecnicatura Universitaria en Desarrollo Web en la Universidad Nacional de La Matanza (UNLaM), complementada con una especialización full-stack en Coderhouse.",
         "Antes del software trabajé más de 6 años en ventas mayoristas, gestión de cuentas y logística B2B. Ahí aprendí a hacerme cargo de los resultados, a hablar con clientes y a detectar los cuellos de botella operativos que el buen software debería eliminar — que es justamente lo que construyo hoy.",
       ],
       timelineLabel: "Formación y certificaciones",
       timeline: [
-        { when: "2024 — Hoy", what: "Tecnicatura en Desarrollo Web", where: "Universidad Nacional de La Matanza (UNLaM)" },
+        { when: "2024 — Hoy", what: "Tecnicatura Universitaria en Desarrollo Web", where: "Universidad Nacional de La Matanza (UNLaM)" },
         { when: "2023 — 2025", what: "Desarrollo Web Full-Stack", where: "Coderhouse · React, JavaScript, Backend" },
         { when: "Idiomas", what: "Español (nativo) · Inglés (C1/B2)", where: "Cambridge First Certificate (FCE)" },
       ],
