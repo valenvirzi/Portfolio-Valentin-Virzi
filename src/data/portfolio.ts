@@ -4,7 +4,7 @@
  * - `site`      → links and identity shared by every language.
  * - `projects`  → featured case studies. Text fields hold `{ en, es }` pairs;
  *                 links and stack are shared.
- * - `stack`     → grouped skills (tech names are not translated).
+ * - `stack`     → grouped skills.
  * - `content`   → all UI copy, one object per locale (`en`, `es`).
  *
  * To add a language: extend `locales`, then add a key to every `Localized`
@@ -200,7 +200,8 @@ export const projects: Project[] = [
 
 /* ──────────────────────────────── Stack ──────────────────────────────── */
 
-export type StackGroup = { id: string; label: Localized; items: string[] };
+export type StackItem = string | Localized;
+export type StackGroup = { id: string; label: Localized; items: StackItem[] };
 
 export const stack: StackGroup[] = [
   {
@@ -232,6 +233,20 @@ export const stack: StackGroup[] = [
     ],
   },
   {
+    id: "ai",
+    label: { en: "AI-Assisted Development", es: "Desarrollo asistido por IA" },
+    items: [
+      "Claude Code",
+      { en: "MCP servers", es: "Servidores MCP" },
+      "GitHub Copilot",
+      "ChatGPT",
+      "Gemini",
+      "v0",
+      "Spec-driven development",
+      { en: "AI code review", es: "Code review con IA" },
+    ],
+  },
+  {
     id: "tools",
     label: { en: "Tools & Workflow", es: "Herramientas" },
     items: ["Git", "GitHub", "Vercel", "Figma", "Jira", "i18next"],
@@ -239,6 +254,8 @@ export const stack: StackGroup[] = [
 ];
 
 /* ───────────────────────────────── Copy ──────────────────────────────── */
+
+export type TimelineEntry = { when: string; what: string; where: string; detail?: string };
 
 type Content = {
   meta: { title: string; description: string; ogLocale: string };
@@ -283,8 +300,10 @@ type Content = {
     eyebrow: string;
     title: string;
     body: string[];
-    timelineLabel: string;
-    timeline: { when: string; what: string; where: string }[];
+    experienceLabel: string;
+    experience: TimelineEntry[];
+    educationLabel: string;
+    education: TimelineEntry[];
     languages: { label: string; what: string; where: string };
   };
   contact: { eyebrow: string; title: string; body: string; email: string; rights: string };
@@ -344,14 +363,44 @@ export const content: Record<Locale, Content> = {
       title: "From wholesale routes to web apps",
       body: [
         "Before software, I spent 6+ years in wholesale sales, account management and B2B logistics. That's where I learned to own outcomes, work directly with clients and spot the operational bottlenecks worth solving with software.",
-        "Today I'm studying for a Web Developer degree at Universidad Nacional de La Matanza (UNLaM), backed by a full-stack specialization at Coderhouse.",
+        "My day-to-day workflow is AI-assisted: I use Claude Code agents with skills and MCP servers, spec-driven issues and AI code review to ship faster, while I own the architecture, UX and verification.",
+        "I'm currently studying for an Associate Degree in Web Development at Universidad Nacional de La Matanza (UNLaM), backed by a full-stack specialization at Coderhouse.",
       ],
-      timelineLabel: "Education & credentials",
-      timeline: [
-        { when: "2024–Now", what: "Web Developer Degree", where: "Universidad Nacional de La Matanza (UNLaM)" },
-        { when: "2023–2025", what: "Full-Stack Web Development", where: "Coderhouse · React, JavaScript, Backend" },
+      experienceLabel: "Experience",
+      experience: [
+        {
+          when: "Oct 2026 – Dec 2026",
+          what: "Freelance Frontend / Full-Stack Developer",
+          where: "Aceite de Oliva (olive oil distributor)",
+          detail:
+            "Designed and built a mobile-first B2B ordering and delivery app with Next.js, TypeScript, PostgreSQL and Tailwind CSS.",
+        },
+        {
+          when: "Nov 2019 – Mar 2026",
+          what: "Distribution Agent",
+          where: "Truchas Buenos Aires (wholesale distributor)",
+          detail:
+            "Planned daily B2B and B2C delivery routes and managed wholesale client accounts, credit balances and payments.",
+        },
       ],
-      languages: { label: "Languages", what: "Spanish (native) · English (C1)", where: "Cambridge First Certificate (FCE), 2019, Grade B" },
+      educationLabel: "Education & credentials",
+      education: [
+        {
+          when: "2024 – Present",
+          what: "Associate Degree in Web Development",
+          where: "Universidad Nacional de La Matanza (UNLaM)",
+        },
+        {
+          when: "2023 – 2025",
+          what: "Full-Stack Web Development",
+          where: "Coderhouse · React, JavaScript, Backend",
+        },
+      ],
+      languages: {
+        label: "Languages",
+        what: "Spanish (native) · English (C1)",
+        where: "Cambridge First Certificate (FCE), 2019, Grade B",
+      },
     },
     contact: {
       eyebrow: "Contact",
@@ -415,14 +464,44 @@ export const content: Record<Locale, Content> = {
       title: "De las rutas mayoristas a las apps web",
       body: [
         "Antes del software trabajé más de 6 años en ventas mayoristas, gestión de cuentas y logística B2B. Ahí aprendí a hacerme cargo de los resultados, a tratar directo con clientes y a detectar los cuellos de botella operativos que vale la pena resolver con software.",
-        "Hoy curso la Tecnicatura Universitaria en Desarrollo Web en la Universidad Nacional de La Matanza (UNLaM), sumada a una especialización full-stack en Coderhouse.",
+        "Trabajo con un flujo asistido por IA: uso agentes de Claude Code con skills y servidores MCP, issues guiados por especificaciones y code review con IA para entregar más rápido, mientras me ocupo de la arquitectura, la UX y la verificación.",
+        "Actualmente curso la Tecnicatura Universitaria en Desarrollo Web en la Universidad Nacional de La Matanza (UNLaM), sumada a una especialización full-stack en Coderhouse.",
       ],
-      timelineLabel: "Formación y certificaciones",
-      timeline: [
-        { when: "2024–Hoy", what: "Tecnicatura Universitaria en Desarrollo Web", where: "Universidad Nacional de La Matanza (UNLaM)" },
-        { when: "2023–2025", what: "Desarrollo Web Full-Stack", where: "Coderhouse · React, JavaScript, Backend" },
+      experienceLabel: "Experiencia",
+      experience: [
+        {
+          when: "Oct 2026 – Dic 2026",
+          what: "Desarrollador Frontend / Full-Stack Freelance",
+          where: "Aceite de Oliva (distribuidora de aceite de oliva)",
+          detail:
+            "Diseñé y desarrollé una app web B2B mobile-first de pedidos y gestión de entregas con Next.js, TypeScript, PostgreSQL y Tailwind CSS.",
+        },
+        {
+          when: "Nov 2019 – Mar 2026",
+          what: "Agente de Distribución",
+          where: "Truchas Buenos Aires (mayorista)",
+          detail:
+            "Planifiqué rutas de entrega diarias B2B y B2C y administré cuentas corrientes, saldos y cobranzas de clientes mayoristas.",
+        },
       ],
-      languages: { label: "Idiomas", what: "Español (nativo) · Inglés (C1)", where: "Cambridge First Certificate (FCE), 2019, Grade B" },
+      educationLabel: "Formación y certificaciones",
+      education: [
+        {
+          when: "2024 – Actualidad",
+          what: "Tecnicatura Universitaria en Desarrollo Web",
+          where: "Universidad Nacional de La Matanza (UNLaM)",
+        },
+        {
+          when: "2023 – 2025",
+          what: "Desarrollo Web Full-Stack",
+          where: "Coderhouse · React, JavaScript, Backend",
+        },
+      ],
+      languages: {
+        label: "Idiomas",
+        what: "Español (nativo) · Inglés (C1)",
+        where: "Cambridge First Certificate (FCE), 2019, Grade B",
+      },
     },
     contact: {
       eyebrow: "Contacto",

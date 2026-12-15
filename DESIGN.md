@@ -182,9 +182,9 @@ A zinc-neutral ramp in two themes, plus one emerald signal that changes depth be
 
 A single centered column, `container-page`: max-width 1040px, side padding 20px, rising to 32px at ≥640px. Sections stack vertically with 80px vertical padding (112px at ≥640px), except where two paddings would meet: the hero hands off to Projects with a tight 24–32px + 48–56px seam so proof starts early; full-bleed bands (Stack, footer) use a top and bottom border, with Stack sitting on `bg-surface/40`.
 
-Section headers use a two-column grid at ≥768px: a 180px gutter for the mono eyebrow, then the title and intro (`max-w-xl`). About reuses the same 180px gutter so its text aligns with the headings.
+Section headers use a two-column grid at ≥768px: a 180px gutter for the mono eyebrow, then the title and intro (`max-w-xl`). About reuses the same 180px gutter for its narrative (`max-w-2xl`) and for the mono labels of its stacked Experience, Education and Languages rows.
 
-Projects form a bento grid: one column on mobile, two at ≥768px, with a 20px gap. The first (featured) project spans both columns and splits internally into `1.15fr / 1fr` (frame | text). An odd last card also spans both columns. Stack is a three-panel strip (one column on mobile, three at ≥640px) inside a single bordered, rounded container.
+Projects form a bento grid: one column on mobile, two at ≥768px, with a 20px gap. The first (featured) project spans both columns and splits internally into `1.15fr / 1fr` (frame | text). An odd last card also spans both columns. Stack is a four-panel grid (one column on mobile, 2×2 at ≥640px) inside a single bordered, rounded container.
 
 Breakpoints are Tailwind defaults: `sm` 640px, `md` 768px, `lg` 1024px. The header is sticky (56px). Below `md`, the nav moves to a second, horizontally scrollable row. `scroll-padding-top: 5rem` keeps anchored sections clear of it.
 
