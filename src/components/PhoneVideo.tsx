@@ -71,7 +71,7 @@ export function PhoneVideo({
         type="button"
         onClick={toggle}
         aria-label={playing ? pauseLabel : playLabel}
-        className="absolute right-1.5 bottom-1.5 inline-flex size-8 items-center justify-center rounded-full border border-border-strong bg-surface/90 text-fg backdrop-blur-sm transition-colors hover:bg-surface-2"
+        className="hit-44 absolute right-1.5 bottom-1.5 inline-flex size-8 items-center justify-center rounded-lg border border-border bg-surface text-muted transition-colors duration-150 hover:border-border-strong hover:text-fg"
       >
         <Icon className="size-3.5" />
       </button>

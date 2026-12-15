@@ -1,5 +1,6 @@
 "use client";
 
+import { themeColors } from "@/lib/theme";
 import { MoonIcon, SunIcon } from "./icons";
 
 /**
@@ -12,6 +13,7 @@ export function ThemeToggle({ toLight, toDark }: { toLight: string; toDark: stri
     const root = document.documentElement;
     const next = root.dataset.theme === "light" ? "dark" : "light";
     root.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColors[next]);
     try {
       localStorage.setItem("theme", next);
     } catch {

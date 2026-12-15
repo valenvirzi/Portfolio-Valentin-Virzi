@@ -18,7 +18,7 @@ export function Hero({ locale }: { locale: Locale }) {
 
       <h1 id="hero-title" className="mt-8 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
         {site.name}{" "}
-        <span className="mt-2 block text-3xl text-muted sm:mt-3 sm:text-5xl">{c.role}</span>
+        <span className="mt-2 block text-3xl text-balance hyphens-auto wrap-break-word text-muted sm:mt-3 sm:text-5xl">{c.role}</span>
       </h1>
 
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted">{c.lede}</p>
@@ -35,11 +35,11 @@ export function Hero({ locale }: { locale: Locale }) {
 
         <span className="mx-1 hidden h-6 w-px bg-border sm:block" aria-hidden />
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <ExternalLink href={site.linkedin} className={buttonStyles.icon} aria-label="LinkedIn">
             <LinkedInIcon />
           </ExternalLink>
-          <CopyEmailButton email={site.email} label={c.copyEmail} copiedLabel={c.copied} />
+          <CopyEmailButton email={site.email} label={c.copyEmail} copiedLabel={c.copied} className="h-auto min-h-10 max-w-full py-1.5" />
         </div>
       </div>
 
