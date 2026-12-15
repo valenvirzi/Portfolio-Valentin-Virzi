@@ -14,7 +14,7 @@ export function BrowserFrame({
   mobileVideo,
   videoLabels,
   alt,
-  priority = false,
+  eager = false,
   wide = false,
 }: {
   domain: string;
@@ -23,7 +23,8 @@ export function BrowserFrame({
   mobileVideo?: { src: string; poster: string };
   videoLabels?: { pause: string; play: string };
   alt: string;
-  priority?: boolean;
+  /** Above-the-fold frame: load the screenshot eagerly instead of lazily. */
+  eager?: boolean;
   /** Full-row cards render the frame larger, so request a bigger image. */
   wide?: boolean;
 }) {
@@ -53,7 +54,7 @@ export function BrowserFrame({
                 : "(min-width: 1040px) 450px, (min-width: 768px) 45vw, calc(100vw - 72px)"
             }
             className="object-cover object-top"
-            priority={priority}
+            loading={eager ? "eager" : "lazy"}
           />
         ) : (
           <Wireframe />
@@ -71,12 +72,22 @@ export function BrowserFrame({
       <div className="absolute right-0 bottom-0 hidden w-[27%] sm:block rounded-[1.1rem] border border-border-strong bg-surface-2 p-[1.5%] shadow-2xl shadow-black/40">
         <div className="relative aspect-[390/844] overflow-hidden rounded-[0.85rem] bg-bg">
           {mobileVideo ? (
-            <PhoneVideo
-              src={mobileVideo.src}
-              poster={mobileVideo.poster}
-              pauseLabel={videoLabels?.pause ?? "Pause video"}
-              playLabel={videoLabels?.play ?? "Play video"}
-            />
+            <>
+              {/* The still sits under the video instead of a poster attribute: a lazy image inside
+                  the hidden (< sm) frame is never fetched, while a poster always is. */}
+              <Image
+                src={mobileVideo.poster}
+                alt=""
+                fill
+                sizes="(min-width: 1040px) 150px, 27vw"
+                className="object-cover object-top"
+              />
+              <PhoneVideo
+                src={mobileVideo.src}
+                pauseLabel={videoLabels?.pause ?? "Pause video"}
+                playLabel={videoLabels?.play ?? "Play video"}
+              />
+            </>
           ) : (
             mobileImage && (
               <Image

@@ -5,17 +5,16 @@ import { PauseIcon, PlayIcon } from "./icons";
 
 /**
  * Muted screen recording inside the phone frame. It only plays while on screen
- * and never autoplays under prefers-reduced-motion; without JS the poster shows.
+ * and never autoplays under prefers-reduced-motion. Until the first frame plays (or without JS)
+ * the still image rendered underneath by BrowserFrame shows through.
  * The pause button covers WCAG 2.2.2 for motion that lasts longer than 5 seconds.
  */
 export function PhoneVideo({
   src,
-  poster,
   pauseLabel,
   playLabel,
 }: {
   src: string;
-  poster: string;
   pauseLabel: string;
   playLabel: string;
 }) {
@@ -58,7 +57,6 @@ export function PhoneVideo({
       <video
         ref={ref}
         src={src}
-        poster={poster}
         muted
         loop
         playsInline
@@ -73,7 +71,6 @@ export function PhoneVideo({
         type="button"
         onClick={toggle}
         aria-label={playing ? pauseLabel : playLabel}
-        aria-pressed={!playing}
         className="absolute right-1.5 bottom-1.5 inline-flex size-8 items-center justify-center rounded-full border border-border-strong bg-surface/90 text-fg backdrop-blur-sm transition-colors hover:bg-surface-2"
       >
         <Icon className="size-3.5" />

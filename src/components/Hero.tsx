@@ -17,7 +17,7 @@ export function Hero({ locale }: { locale: Locale }) {
       </p>
 
       <h1 id="hero-title" className="mt-8 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-        {site.name}
+        {site.name}{" "}
         <span className="mt-2 block text-3xl text-muted sm:mt-3 sm:text-5xl">{c.role}</span>
       </h1>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { CheckIcon, CopyIcon } from "./icons";
 import { buttonStyles } from "./ui";
 
@@ -40,8 +40,7 @@ export function CopyEmailButton({ email, label, copiedLabel, variant = "button",
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const onClick = async (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
+  const copy = async () => {
     try {
       await writeClipboard(email);
       setCopied(true);
@@ -50,6 +49,18 @@ export function CopyEmailButton({ email, label, copiedLabel, variant = "button",
     } catch {
       window.location.href = `mailto:${email}`;
     }
+  };
+
+  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    copy();
+  };
+
+  // The link is announced as a button, so Space must activate it like one (Enter already fires click).
+  const onKeyDown = (e: KeyboardEvent<HTMLAnchorElement>) => {
+    if (e.key !== " ") return;
+    e.preventDefault();
+    copy();
   };
 
   const Icon = copied ? CheckIcon : CopyIcon;
@@ -61,6 +72,7 @@ export function CopyEmailButton({ email, label, copiedLabel, variant = "button",
           href={`mailto:${email}`}
           role="button"
           onClick={onClick}
+          onKeyDown={onKeyDown}
           className={`${buttonStyles.icon} ${className}`}
           aria-label={`${label}: ${email}`}
           title={email}
@@ -72,6 +84,7 @@ export function CopyEmailButton({ email, label, copiedLabel, variant = "button",
           href={`mailto:${email}`}
           role="button"
           onClick={onClick}
+          onKeyDown={onKeyDown}
           aria-label={`${label}: ${email}`}
           className={`${buttonStyles.base} ${buttonStyles.secondary} font-mono ${className}`}
         >

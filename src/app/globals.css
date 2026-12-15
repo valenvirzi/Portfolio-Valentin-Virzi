@@ -65,8 +65,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* keeps anchored sections clear of the sticky header */
+    scroll-padding-top: 9rem; /* below md: two-row header (~102px) plus the eyebrow stacked above the anchored h2 */
     -webkit-text-size-adjust: 100%;
+
+    @media (width >= 48rem) {
+      scroll-padding-top: 5rem; /* one-row 56px header */
+    }
   }
 
   body {
