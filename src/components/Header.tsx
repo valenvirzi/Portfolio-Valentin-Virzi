@@ -1,7 +1,6 @@
 import { content, locales, site, type Locale } from "@/data/portfolio";
 import { LanguageLink } from "./LanguageLink";
 import { ThemeToggle } from "./ThemeToggle";
-import { ExternalLink } from "./ui";
 
 export function Header({ locale }: { locale: Locale }) {
   const c = content[locale];
@@ -69,12 +68,13 @@ export function Header({ locale }: { locale: Locale }) {
 
           <ThemeToggle toLight={c.a11y.themeToLight} toDark={c.a11y.themeToDark} />
 
-          <ExternalLink
+          <a
             href={site.cv[locale]}
+            download={site.cvDownloadName[locale]}
             className="ml-1 hidden h-9 items-center rounded-md border border-border-strong px-3 text-xs font-medium text-fg transition-colors hover:bg-surface-2 sm:inline-flex"
           >
             {c.nav.cv}
-          </ExternalLink>
+          </a>
         </div>
       </div>
 
@@ -89,9 +89,13 @@ export function Header({ locale }: { locale: Locale }) {
             </li>
           ))}
           <li className="ml-auto sm:hidden">
-            <ExternalLink href={site.cv[locale]} className="block px-1.5 py-3 text-sm font-medium whitespace-nowrap text-fg min-[360px]:px-2">
+            <a
+              href={site.cv[locale]}
+              download={site.cvDownloadName[locale]}
+              className="block px-1.5 py-3 text-sm font-medium whitespace-nowrap text-fg min-[360px]:px-2"
+            >
               {c.nav.cv}
-            </ExternalLink>
+            </a>
           </li>
         </ul>
       </nav>

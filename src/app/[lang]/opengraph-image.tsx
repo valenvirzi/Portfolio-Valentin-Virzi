@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { content, isLocale, locales, site } from "@/data/portfolio";
 
-export const alt = `${site.name} — Full-Stack & Frontend Web Developer`;
+export const alt = `${site.name} — Frontend & Full-Stack Developer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
