@@ -13,11 +13,11 @@ web
 
 ## Product Purpose
 
-A personal developer portfolio for Valentín Virzi, a full-stack / frontend web developer based in Buenos Aires who is moving into his first full-time software engineering role. It exists to turn a recruiter's first visit into an interview request. Success means the visitor understands who he is and what he builds in under three seconds, opens at least one live project, and then copies his email, opens LinkedIn or downloads his CV.
+A personal developer portfolio for Valentín Virzi, a full-stack / frontend web developer based in Buenos Aires looking for a remote frontend or full-stack role. It exists to turn a recruiter's first visit into an interview request. Success means the visitor understands who he is and what he builds in under three seconds, opens at least one live project, and then copies his email, opens LinkedIn or downloads his CV.
 
 ## Positioning
 
-A junior developer who combines clean frontend work with 6+ years of real B2B experience in wholesale sales, account management and logistics. His flagship project, a B2B ordering platform for an olive oil distributor, comes straight from that background: he built software for an operational problem he had lived himself. Other junior portfolios can't truthfully claim that domain experience.
+A frontend and full-stack developer who combines clean frontend work with 6+ years of real B2B experience in wholesale sales, account management and logistics. His flagship project, a B2B ordering platform for an olive oil distributor, comes straight from that background: he built software for an operational problem he had lived himself. Few developer portfolios can truthfully claim that domain experience.
 
 ## Operating Context
 
@@ -43,6 +43,7 @@ A junior developer who combines clean frontend work with 6+ years of real B2B ex
 - Name shown as **Valentín Virzi** (with accent), wordmark `valentin.virzi`.
 - Voice: direct, concrete, low on hype. Use first person and plain verbs ("I build", "shipped"), and frame projects as problem → solution.
 - No skill percentage bars, ratings, fake testimonials or made-up metrics.
+- **No seniority labels** (junior, semi-senior, senior, trainee, "first role") anywhere: not in copy, metadata, OG images or CV links. Let shipped work and the 6+ years of B2B domain experience carry the weight. Owner decision, 2026-12-15.
 
 ## Evidence on Hand
 

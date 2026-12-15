@@ -340,7 +340,7 @@ export const content: Record<Locale, Content> = {
     },
     contact: {
       eyebrow: "04 — Contact",
-      title: "Looking for a junior frontend or full-stack developer who ships?",
+      title: "Looking for a frontend or full‑stack developer who ships?",
       body: "I reply within a day. Email is fastest; LinkedIn works too.",
       email: "Send an email",
       rights: "Built with Next.js & Tailwind CSS.",
@@ -410,7 +410,7 @@ export const content: Record<Locale, Content> = {
     },
     contact: {
       eyebrow: "04 — Contacto",
-      title: "¿Buscás un desarrollador frontend o full-stack junior que ponga proyectos en producción?",
+      title: "¿Buscás un desarrollador frontend o full-stack que ponga proyectos en producción?",
       body: "Respondo en menos de un día. El email es lo más rápido; LinkedIn también funciona.",
       email: "Enviar un email",
       rights: "Hecho con Next.js y Tailwind CSS.",
