@@ -49,8 +49,8 @@ export function BrowserFrame({
             fill
             sizes={
               wide
-                ? "(min-width: 1040px) 520px, (min-width: 768px) 52vw, 100vw"
-                : "(min-width: 1040px) 450px, (min-width: 768px) 45vw, 100vw"
+                ? "(min-width: 1040px) 520px, (min-width: 768px) 52vw, calc(100vw - 72px)"
+                : "(min-width: 1040px) 450px, (min-width: 768px) 45vw, calc(100vw - 72px)"
             }
             className="object-cover object-top"
             priority={priority}
