@@ -1,6 +1,6 @@
 import { content, site, type Locale } from "@/data/portfolio";
 import { CopyEmailButton } from "./CopyEmailButton";
-import { ArrowUpIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
+import { ArrowUpIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 import { buttonStyles, ExternalLink } from "./ui";
 
 export function Contact({ locale }: { locale: Locale }) {
@@ -13,7 +13,7 @@ export function Contact({ locale }: { locale: Locale }) {
         <h2 id="contact" className="mt-4 max-w-2xl text-2xl font-semibold tracking-tight text-balance sm:text-4xl">
           {c.contact.title}
         </h2>
-        <p className="mt-4 max-w-xl text-muted">{c.contact.body}</p>
+        <p className="mt-4 max-w-xl text-pretty text-muted">{c.contact.body}</p>
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
           <a href={`mailto:${site.email}`} className={`${buttonStyles.base} ${buttonStyles.primary} col-span-2`}>
@@ -26,6 +26,14 @@ export function Contact({ locale }: { locale: Locale }) {
             copiedLabel={c.hero.copied}
             className="col-span-2"
           />
+          <a
+            href={site.cv[locale]}
+            download={site.cvDownloadName[locale]}
+            className={`${buttonStyles.base} ${buttonStyles.secondary} col-span-2`}
+          >
+            <DownloadIcon className="text-subtle" />
+            {c.hero.ctaCv}
+          </a>
           <ExternalLink href={site.linkedin} className={`${buttonStyles.base} ${buttonStyles.ghost}`}>
             <LinkedInIcon />
             LinkedIn

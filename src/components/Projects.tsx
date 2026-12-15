@@ -77,25 +77,18 @@ function ProjectCard({
 
       <div className="flex min-w-0 flex-1 flex-col px-1 pb-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.72rem] text-subtle">
-          <span>{t(p.role, locale)}</span>
-          {p.featured &&
-            (p.productionUrl ? (
-              <span className="inline-flex flex-wrap items-center gap-x-2">
-                <ExternalLink
-                  href={p.productionUrl}
-                  className="hit-44 inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent-soft px-2 py-px text-accent transition-colors hover:border-accent/60"
-                >
-                  {c.featured}
-                  <ArrowUpRightIcon className="size-3" />
-                  <span className="sr-only">: {title} ({c.productionNote})</span>
-                </ExternalLink>
-                <span aria-hidden>{c.productionNote}</span>
-              </span>
-            ) : (
+          <span>
+            {p.year} · {t(p.role, locale)}
+          </span>
+          {p.featured && (
+            // A status, not a link: production is login-only, so "Live demo" is the card's only way in.
+            <span className="inline-flex flex-wrap items-center gap-x-2">
               <span className="rounded-full border border-accent/30 bg-accent-soft px-2 py-px text-accent">
                 {c.featured}
               </span>
-            ))}
+              <span>{c.productionNote}</span>
+            </span>
+          )}
         </div>
 
         <h3 id={titleId} className="mt-2 text-lg font-semibold tracking-tight text-fg">
@@ -143,6 +136,9 @@ function ProjectCard({
               <ArrowUpRightIcon className="text-accent" />
               <span className="sr-only">: {title}</span>
             </ExternalLink>
+          )}
+          {p.liveUrl && p.liveNote && (
+            <span className="font-mono text-[0.72rem] text-subtle">{t(p.liveNote, locale)}</span>
           )}
           {p.sourceUrl ? (
             <ExternalLink

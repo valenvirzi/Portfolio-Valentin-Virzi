@@ -57,8 +57,10 @@ export type Project = {
   liveUrl?: string;
   /** Leave undefined for private repos — the card says so instead. */
   sourceUrl?: string;
-  /** The real deployment, when `liveUrl` is a public demo of it. The "In production" badge links here. */
-  productionUrl?: string;
+  /** Short mono note shown after the live link, e.g. that the demo runs on sample data. */
+  liveNote?: Localized;
+  /** Shipped or last-active year(s), shown on the card so the log entries are dated. From the repo history. */
+  year: string;
   stack: string[];
   role: Localized;
   summary: Localized;
@@ -77,9 +79,11 @@ export const projects: Project[] = [
     // Recorded from the public demo (fake data, resets nightly), never production.
     mobileVideo: { src: "/projects/aceite-b2b-flow.mp4", poster: "/projects/aceite-b2b-flow-poster.webp" },
     featured: true,
-    // Public demo: one-click role login, fake data, resets nightly. Production is login-only.
+    // Public demo: one-click role login, fake data, resets nightly. Production (pedidos.aceiteoliva.com.ar)
+    // is login-only, so the card shows "In production" as a plain label and links only to the demo.
     liveUrl: "https://taking-buy-orders-app.vercel.app",
-    productionUrl: "https://pedidos.aceiteoliva.com.ar",
+    liveNote: { en: "Sample data", es: "Datos de prueba" },
+    year: "2026",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
     role: {
       en: "Client project · Full-stack",
@@ -110,6 +114,7 @@ export const projects: Project[] = [
     domain: "dev-life-sim.vercel.app",
     image: "/projects/devlife.webp",
     liveUrl: "https://dev-life-sim.vercel.app",
+    year: "2025–2026",
     stack: ["React", "TypeScript", "TanStack Router", "Zustand", "Recharts", "i18next"],
     role: { en: "Browser game · Frontend", es: "Juego web · Frontend" },
     summary: {
@@ -139,6 +144,7 @@ export const projects: Project[] = [
     domain: "e-commerce-b2b-seafood.vercel.app",
     image: "/projects/hybrid-commerce.webp",
     liveUrl: "https://e-commerce-b2b-seafood.vercel.app",
+    year: "2026",
     sourceUrl: "https://github.com/valenvirzi/e-commerce-b2b-seafood",
     stack: ["Next.js", "TypeScript", "Zustand", "Tailwind CSS"],
     role: { en: "Frontend · In progress", es: "Frontend · En desarrollo" },
@@ -167,6 +173,7 @@ export const projects: Project[] = [
     domain: "load-up-valentin-virzi.vercel.app",
     image: "/projects/loadup.webp",
     liveUrl: "https://load-up-valentin-virzi.vercel.app",
+    year: "2025",
     sourceUrl: "https://github.com/valenvirzi/Load-Up",
     stack: ["React", "TypeScript", "Zustand", "Tailwind CSS", "Vite"],
     role: { en: "Utility app · Frontend", es: "App utilitaria · Frontend" },
@@ -278,6 +285,7 @@ type Content = {
     body: string[];
     timelineLabel: string;
     timeline: { when: string; what: string; where: string }[];
+    languages: { label: string; what: string; where: string };
   };
   contact: { eyebrow: string; title: string; body: string; email: string; rights: string };
 };
@@ -303,15 +311,15 @@ export const content: Record<Locale, Content> = {
     hero: {
       status: "Available for Frontend & Full-Stack roles",
       role: "Frontend & Full-Stack Developer",
-      lede: "I build web apps with React, Next.js, TypeScript and PostgreSQL. Most recently: a B2B ordering platform for an olive oil distributor, now in early adoption, shaped by six years working in wholesale sales and B2B logistics.",
+      lede: "I build practical web apps. Most recently: a B2B ordering platform for an olive oil distributor, now in early adoption, shaped by six years working in wholesale sales and B2B logistics.",
       ctaProjects: "View projects",
       ctaCv: "Download CV",
       copyEmail: "Copy email",
       copied: "Email copied to clipboard",
-      location: "Buenos Aires, AR · UTC−3 · Remote-friendly",
+      location: "Buenos Aires, AR · UTC−3 · Open to remote work",
     },
     projects: {
-      eyebrow: "01 — Projects",
+      eyebrow: "Projects",
       title: "Selected work",
       intro: "From a client app in production to a prototype in progress: each card says what it solves and where it stands.",
       problem: "Problem",
@@ -327,12 +335,12 @@ export const content: Record<Locale, Content> = {
       more: "More on GitHub",
     },
     stack: {
-      eyebrow: "02 — Stack",
+      eyebrow: "Stack",
       title: "Tools I work with",
       intro: "Comfortable across the stack, strongest on the frontend.",
     },
     about: {
-      eyebrow: "03 — About",
+      eyebrow: "About",
       title: "From wholesale routes to web apps",
       body: [
         "I'm studying for the Web Developer degree at Universidad Nacional de La Matanza (UNLaM), backed by a full-stack specialization at Coderhouse.",
@@ -342,11 +350,11 @@ export const content: Record<Locale, Content> = {
       timeline: [
         { when: "2024–Now", what: "Web Developer Degree", where: "Universidad Nacional de La Matanza (UNLaM)" },
         { when: "2023–2025", what: "Full-Stack Web Development", where: "Coderhouse · React, JavaScript, Backend" },
-        { when: "Languages", what: "Spanish (native) · English (C1)", where: "Cambridge First Certificate (FCE), 2019, Grade B" },
       ],
+      languages: { label: "Languages", what: "Spanish (native) · English (C1)", where: "Cambridge First Certificate (FCE), 2019, Grade B" },
     },
     contact: {
-      eyebrow: "04 — Contact",
+      eyebrow: "Contact",
       title: "Looking for a frontend or full‑stack developer who ships?",
       body: "I reply within a day. Email is fastest; LinkedIn works too.",
       email: "Send an email",
@@ -374,15 +382,15 @@ export const content: Record<Locale, Content> = {
     hero: {
       status: "Disponible para roles Frontend y Full-Stack",
       role: "Desarrollador Frontend y Full-Stack",
-      lede: "Construyo aplicaciones web con React, Next.js, TypeScript y PostgreSQL. Lo más reciente: una plataforma de pedidos B2B para una distribuidora de aceite de oliva, ya en uso en etapa inicial, pensada desde seis años de trabajo en ventas mayoristas y logística B2B.",
+      lede: "Construyo aplicaciones web prácticas. Lo más reciente: una plataforma de pedidos B2B para una distribuidora de aceite de oliva, ya en uso en etapa inicial, pensada desde seis años de trabajo en ventas mayoristas y logística B2B.",
       ctaProjects: "Ver proyectos",
       ctaCv: "Descargar CV",
       copyEmail: "Copiar email",
       copied: "Email copiado al portapapeles",
-      location: "Buenos Aires, AR · UTC−3 · Trabajo remoto",
+      location: "Buenos Aires, AR · UTC−3 · Disponible para trabajo remoto",
     },
     projects: {
-      eyebrow: "01 — Proyectos",
+      eyebrow: "Proyectos",
       title: "Trabajos seleccionados",
       intro: "Desde una app para un cliente en producción hasta un prototipo en desarrollo: cada tarjeta dice qué resuelve y en qué estado está.",
       problem: "Problema",
@@ -398,12 +406,12 @@ export const content: Record<Locale, Content> = {
       more: "Más en GitHub",
     },
     stack: {
-      eyebrow: "02 — Stack",
+      eyebrow: "Stack",
       title: "Herramientas que uso",
       intro: "Me muevo en todo el stack, con foco fuerte en el frontend.",
     },
     about: {
-      eyebrow: "03 — Sobre mí",
+      eyebrow: "Sobre mí",
       title: "De las rutas mayoristas a las apps web",
       body: [
         "Estoy cursando la Tecnicatura Universitaria en Desarrollo Web en la Universidad Nacional de La Matanza (UNLaM), complementada con una especialización full-stack en Coderhouse.",
@@ -413,11 +421,11 @@ export const content: Record<Locale, Content> = {
       timeline: [
         { when: "2024–Hoy", what: "Tecnicatura Universitaria en Desarrollo Web", where: "Universidad Nacional de La Matanza (UNLaM)" },
         { when: "2023–2025", what: "Desarrollo Web Full-Stack", where: "Coderhouse · React, JavaScript, Backend" },
-        { when: "Idiomas", what: "Español (nativo) · Inglés (C1)", where: "Cambridge First Certificate (FCE), 2019, Grade B" },
       ],
+      languages: { label: "Idiomas", what: "Español (nativo) · Inglés (C1)", where: "Cambridge First Certificate (FCE), 2019, Grade B" },
     },
     contact: {
-      eyebrow: "04 — Contacto",
+      eyebrow: "Contacto",
       title: "¿Buscás un desarrollador frontend o full-stack que ponga proyectos en producción?",
       body: "Respondo en menos de un día. El email es lo más rápido; LinkedIn también funciona.",
       email: "Enviar un email",

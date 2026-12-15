@@ -4,8 +4,9 @@ import { PhoneVideo } from "./PhoneVideo";
 /**
  * 16:10 browser-chrome frame. Renders the screenshot when `image` is set,
  * otherwise a neutral wireframe so the card never looks broken.
- * With `mobileImage`, a phone frame overlaps the bottom-right corner to show
- * the same product on a small screen.
+ * With `mobileImage`/`mobileVideo`, a phone frame overlaps the bottom-right corner to show
+ * the same product on a small screen. On phones (< sm) the browser frame would shrink past
+ * legibility, so only the phone still is shown there.
  */
 export function BrowserFrame({
   domain,
@@ -65,43 +66,54 @@ export function BrowserFrame({
 
   if (!mobileImage && !mobileVideo) return browser;
 
+  const phoneStill = mobileImage ?? mobileVideo?.poster;
+
   return (
-    // Bottom/right padding reserves room for the phone so it never covers the card's text.
-    <div className="relative min-w-0 sm:pr-[9%] sm:pb-[14%]">
-      {browser}
-      <div className="absolute right-0 bottom-0 hidden w-[27%] sm:block rounded-[1.1rem] border border-border-strong bg-surface-2 p-[1.5%] shadow-2xl shadow-black/40">
-        <div className="relative aspect-[390/844] overflow-hidden rounded-[0.85rem] bg-bg">
-          {mobileVideo ? (
-            <>
-              {/* The still sits under the video instead of a poster attribute: a lazy image inside
-                  the hidden (< sm) frame is never fetched, while a poster always is. */}
-              <Image
-                src={mobileVideo.poster}
-                alt=""
-                fill
-                sizes="(min-width: 1040px) 150px, 27vw"
-                className="object-cover object-top"
-              />
-              <PhoneVideo
-                src={mobileVideo.src}
-                pauseLabel={videoLabels?.pause ?? "Pause video"}
-                playLabel={videoLabels?.play ?? "Play video"}
-              />
-            </>
-          ) : (
-            mobileImage && (
-              <Image
-                src={mobileImage}
-                alt=""
-                fill
-                sizes="(min-width: 1040px) 150px, 27vw"
-                className="object-cover object-top"
-              />
-            )
-          )}
+    <>
+      {phoneStill && (
+        <div className="mx-auto w-1/2 max-w-[220px] rounded-[1.1rem] border border-border-strong bg-surface-2 p-[2.5%] sm:hidden">
+          <div className="relative aspect-[390/844] overflow-hidden rounded-[0.85rem] bg-bg">
+            <Image src={phoneStill} alt={alt} fill sizes="220px" className="object-cover object-top" />
+          </div>
+        </div>
+      )}
+      {/* Bottom/right padding reserves room for the phone so it never covers the card's text. */}
+      <div className="relative hidden min-w-0 sm:block sm:pr-[9%] sm:pb-[14%]">
+        {browser}
+        <div className="absolute right-0 bottom-0 hidden w-[27%] sm:block rounded-[1.1rem] border border-border-strong bg-surface-2 p-[1.5%] shadow-2xl shadow-black/40">
+          <div className="relative aspect-[390/844] overflow-hidden rounded-[0.85rem] bg-bg">
+            {mobileVideo ? (
+              <>
+                {/* The still sits under the video instead of a poster attribute: a lazy image inside
+                    the hidden (< sm) frame is never fetched, while a poster always is. */}
+                <Image
+                  src={mobileVideo.poster}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1040px) 150px, 27vw"
+                  className="object-cover object-top"
+                />
+                <PhoneVideo
+                  src={mobileVideo.src}
+                  pauseLabel={videoLabels?.pause ?? "Pause video"}
+                  playLabel={videoLabels?.play ?? "Play video"}
+                />
+              </>
+            ) : (
+              mobileImage && (
+                <Image
+                  src={mobileImage}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1040px) 150px, 27vw"
+                  className="object-cover object-top"
+                />
+              )
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
