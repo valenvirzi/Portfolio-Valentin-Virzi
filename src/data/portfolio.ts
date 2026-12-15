@@ -94,7 +94,7 @@ export const projects: Project[] = [
       es: "Pedidos mayoristas y gestión de entregas, mobile-first, para una distribuidora de aceite de oliva, pensada desde mis seis años en ventas mayoristas.",
     },
     problem: {
-      en: "Orders from supermarkets and distributors arrived by phone and chat, then were re-typed by hand — slow, error-prone and hard to track in the field.",
+      en: "Orders from supermarkets and distributors arrived by phone and chat, then were re-typed by hand: slow, error-prone and hard to track in the field.",
       es: "Los pedidos de supermercados y distribuidores llegaban por teléfono y chat y se volvían a cargar a mano: lento, propenso a errores y difícil de seguir en la calle.",
     },
     solution: {
@@ -122,8 +122,8 @@ export const projects: Project[] = [
       es: "Un juego web bilingüe donde construís una carrera en IT, decisión por decisión.",
     },
     problem: {
-      en: "Simulation games pile up interdependent state — stats, events, time — that gets messy fast in UI code.",
-      es: "Los simuladores acumulan estado interdependiente — stats, eventos, tiempo — que se desordena rápido en la UI.",
+      en: "Simulation games pile up interdependent state (stats, events, time) that gets messy fast in UI code.",
+      es: "Los simuladores acumulan estado interdependiente (stats, eventos, tiempo) que se desordena rápido en la UI.",
     },
     solution: {
       en: [
@@ -153,7 +153,7 @@ export const projects: Project[] = [
       es: "Prototipo de tienda de pescados y mariscos donde un solo catálogo sirve precios minoristas y mayoristas.",
     },
     problem: {
-      en: "Small distributors often run two separate shops — one for the public, one for trade clients.",
+      en: "Small distributors often run two separate shops: one for the public, one for trade clients.",
       es: "Muchas distribuidoras manejan dos tiendas separadas: una para el público y otra para mayoristas.",
     },
     solution: {
@@ -188,7 +188,7 @@ export const projects: Project[] = [
     solution: {
       en: [
         "Visual plate breakdown per side for any target weight.",
-        "Workout history persisted locally with Zustand — no account needed.",
+        "Workout history persisted locally with Zustand, no account needed.",
       ],
       es: [
         "Desglose visual de discos por lado para cualquier peso objetivo.",
@@ -344,7 +344,7 @@ export const content: Record<Locale, Content> = {
       title: "From wholesale routes to web apps",
       body: [
         "I'm studying for the Web Developer degree at Universidad Nacional de La Matanza (UNLaM), backed by a full-stack specialization at Coderhouse.",
-        "Before software, I spent 6+ years in wholesale sales, account management and B2B logistics. That's where I learned to own outcomes, talk to clients, and spot the operational bottlenecks that good software should remove — which is exactly what I build for now.",
+        "Before software, I spent 6+ years in wholesale sales, account management and B2B logistics. That's where I learned to own outcomes, talk to clients, and spot the operational bottlenecks that good software should remove, which is exactly what I build for now.",
       ],
       timelineLabel: "Education & credentials",
       timeline: [
@@ -415,7 +415,7 @@ export const content: Record<Locale, Content> = {
       title: "De las rutas mayoristas a las apps web",
       body: [
         "Estoy cursando la Tecnicatura Universitaria en Desarrollo Web en la Universidad Nacional de La Matanza (UNLaM), complementada con una especialización full-stack en Coderhouse.",
-        "Antes del software trabajé más de 6 años en ventas mayoristas, gestión de cuentas y logística B2B. Ahí aprendí a hacerme cargo de los resultados, a hablar con clientes y a detectar los cuellos de botella operativos que el buen software debería eliminar — que es justamente lo que construyo hoy.",
+        "Antes del software trabajé más de 6 años en ventas mayoristas, gestión de cuentas y logística B2B. Ahí aprendí a hacerme cargo de los resultados, a hablar con clientes y a detectar los cuellos de botella operativos que el buen software debería eliminar. Eso es justamente lo que construyo hoy.",
       ],
       timelineLabel: "Formación y certificaciones",
       timeline: [
