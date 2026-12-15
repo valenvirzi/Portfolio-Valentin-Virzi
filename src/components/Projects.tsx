@@ -16,7 +16,7 @@ export function Projects({ locale }: { locale: Locale }) {
       <ul className="grid gap-5 md:grid-cols-2">
         {first && (
           <li className="min-w-0 md:col-span-2">
-            <ProjectCard project={first} locale={locale} wide priority />
+            <ProjectCard project={first} locale={locale} wide eager />
           </li>
         )}
         {rest.map((p, i) => {
@@ -46,12 +46,12 @@ function ProjectCard({
   project: p,
   locale,
   wide = false,
-  priority = false,
+  eager = false,
 }: {
   project: Project;
   locale: Locale;
   wide?: boolean;
-  priority?: boolean;
+  eager?: boolean;
 }) {
   const c = content[locale].projects;
   const titleId = `project-${p.id}`;
@@ -71,7 +71,7 @@ function ProjectCard({
         mobileVideo={p.mobileVideo}
         videoLabels={{ pause: c.pauseVideo, play: c.playVideo }}
         alt={t(p.summary, locale)}
-        priority={priority}
+        eager={eager}
         wide={wide}
       />
 

@@ -1,6 +1,6 @@
 import { content, site, type Locale } from "@/data/portfolio";
 import { CopyEmailButton } from "./CopyEmailButton";
-import { ArrowRightIcon, DownloadIcon, GitHubIcon, LinkedInIcon } from "./icons";
+import { ArrowRightIcon, DownloadIcon, LinkedInIcon } from "./icons";
 import { buttonStyles, ExternalLink } from "./ui";
 
 export function Hero({ locale }: { locale: Locale }) {
@@ -17,7 +17,7 @@ export function Hero({ locale }: { locale: Locale }) {
       </p>
 
       <h1 id="hero-title" className="mt-8 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-        {site.name}
+        {site.name}{" "}
         <span className="mt-2 block text-3xl text-muted sm:mt-3 sm:text-5xl">{c.role}</span>
       </h1>
 
@@ -36,13 +36,10 @@ export function Hero({ locale }: { locale: Locale }) {
         <span className="mx-1 hidden h-6 w-px bg-border sm:block" aria-hidden />
 
         <div className="flex items-center gap-2">
-          <ExternalLink href={site.github} className={buttonStyles.icon} aria-label="GitHub">
-            <GitHubIcon />
-          </ExternalLink>
           <ExternalLink href={site.linkedin} className={buttonStyles.icon} aria-label="LinkedIn">
             <LinkedInIcon />
           </ExternalLink>
-          <CopyEmailButton email={site.email} label={c.copyEmail} copiedLabel={c.copied} variant="icon" />
+          <CopyEmailButton email={site.email} label={c.copyEmail} copiedLabel={c.copied} />
         </div>
       </div>
 
