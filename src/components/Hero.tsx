@@ -28,10 +28,10 @@ export function Hero({ locale }: { locale: Locale }) {
           {c.ctaProjects}
           <ArrowRightIcon />
         </a>
-        <ExternalLink href={site.cv[locale]} className={`${buttonStyles.base} ${buttonStyles.secondary}`}>
+        <a href={site.cv[locale]} download={site.cvDownloadName[locale]} className={`${buttonStyles.base} ${buttonStyles.secondary}`}>
           <DownloadIcon className="text-subtle" />
           {c.ctaCv}
-        </ExternalLink>
+        </a>
 
         <span className="mx-1 hidden h-6 w-px bg-border sm:block" aria-hidden />
 

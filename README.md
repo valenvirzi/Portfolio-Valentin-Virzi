@@ -22,6 +22,18 @@ Everything lives in **`src/data/portfolio.ts`**:
 - `stack` — the three skill columns
 - `content.en` / `content.es` — all UI copy
 
+## CVs
+
+The EN and ES CVs live in `scripts/cv/cv-data.mjs` and are rendered to one-page, ATS-friendly PDFs:
+
+```bash
+npm run cv                        # public/cv/valentin-virzi-{en,es}.pdf (served by the site, no phone)
+CV_PHONE="+54 ..." npm run cv     # also cv-private/ copies with the phone (git-ignored)
+```
+
+It drives a locally installed Edge through `playwright-core` (`CV_BROWSER_CHANNEL=chrome` for Chrome).
+Check that each PDF is still one page after editing.
+
 ## Structure
 
 ```
