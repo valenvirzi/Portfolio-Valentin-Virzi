@@ -14,7 +14,7 @@ export function Header({ locale }: { locale: Locale }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/80 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70">
-      <div className="container-page flex h-14 items-center justify-between gap-4">
+      <div className="container-page flex min-h-14 flex-wrap items-center justify-between gap-x-4">
         <a
           href="#top"
           className="hit-44 font-mono text-sm font-medium tracking-tight text-fg"
@@ -26,7 +26,7 @@ export function Header({ locale }: { locale: Locale }) {
           <span className="sr-only"> ({site.name})</span>
         </a>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
           <nav aria-label={c.a11y.primaryNav} className="hidden md:block">
             <ul className="flex items-center gap-1">
               {links.map((l) => (

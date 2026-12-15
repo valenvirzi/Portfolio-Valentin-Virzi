@@ -89,7 +89,7 @@ export function CopyEmailButton({ email, label, copiedLabel, variant = "button",
           className={`${buttonStyles.base} ${buttonStyles.secondary} font-mono ${className}`}
         >
           <Icon className={copied ? "text-accent" : "text-subtle"} />
-          <span>{email}</span>
+          <span className="min-w-0 break-all">{email}</span>
         </a>
       )}
 

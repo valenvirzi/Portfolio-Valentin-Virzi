@@ -70,7 +70,7 @@ function ProjectCard({
         mobileImage={p.mobileImage}
         mobileVideo={p.mobileVideo}
         videoLabels={{ pause: c.pauseVideo, play: c.playVideo }}
-        alt={t(p.summary, locale)}
+        alt=""
         eager={eager}
         wide={wide}
       />
@@ -80,7 +80,7 @@ function ProjectCard({
           <span>{t(p.role, locale)}</span>
           {p.featured &&
             (p.productionUrl ? (
-              <span className="inline-flex items-center gap-2">
+              <span className="inline-flex flex-wrap items-center gap-x-2">
                 <ExternalLink
                   href={p.productionUrl}
                   className="hit-44 inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent-soft px-2 py-px text-accent transition-colors hover:border-accent/60"
@@ -101,7 +101,7 @@ function ProjectCard({
         <h3 id={titleId} className="mt-2 text-lg font-semibold tracking-tight text-fg">
           {title}
         </h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(p.summary, locale)}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-pretty text-muted">{t(p.summary, locale)}</p>
 
         <dl className="mt-5 space-y-4 text-sm leading-relaxed">
           <div>

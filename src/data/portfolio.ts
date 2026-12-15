@@ -239,6 +239,7 @@ type Content = {
     primaryNav: string;
     backToTop: string;
   };
+  notFound: { title: string; home: string };
   hero: {
     status: string;
     role: string;
@@ -293,6 +294,7 @@ export const content: Record<Locale, Content> = {
       primaryNav: "Primary",
       backToTop: "Back to top",
     },
+    notFound: { title: "This page doesn't exist.", home: "Back to the homepage" },
     hero: {
       status: "Available for Frontend & Full-Stack roles",
       role: "Full-Stack & Frontend Web Developer",
@@ -333,8 +335,8 @@ export const content: Record<Locale, Content> = {
       ],
       timelineLabel: "Education & credentials",
       timeline: [
-        { when: "2024 — Now", what: "Web Developer Degree", where: "Universidad Nacional de La Matanza (UNLaM)" },
-        { when: "2023 — 2025", what: "Full-Stack Web Development", where: "Coderhouse · React, JavaScript, Backend" },
+        { when: "2024–Now", what: "Web Developer Degree", where: "Universidad Nacional de La Matanza (UNLaM)" },
+        { when: "2023–2025", what: "Full-Stack Web Development", where: "Coderhouse · React, JavaScript, Backend" },
         { when: "Languages", what: "Spanish (native) · English (C1)", where: "Cambridge First Certificate (FCE), Grade A" },
       ],
     },
@@ -363,6 +365,7 @@ export const content: Record<Locale, Content> = {
       primaryNav: "Principal",
       backToTop: "Volver arriba",
     },
+    notFound: { title: "Esta página no existe.", home: "Volver al inicio" },
     hero: {
       status: "Disponible para roles Frontend y Full-Stack",
       role: "Desarrollador Web Full-Stack y Frontend",
@@ -403,8 +406,8 @@ export const content: Record<Locale, Content> = {
       ],
       timelineLabel: "Formación y certificaciones",
       timeline: [
-        { when: "2024 — Hoy", what: "Tecnicatura Universitaria en Desarrollo Web", where: "Universidad Nacional de La Matanza (UNLaM)" },
-        { when: "2023 — 2025", what: "Desarrollo Web Full-Stack", where: "Coderhouse · React, JavaScript, Backend" },
+        { when: "2024–Hoy", what: "Tecnicatura Universitaria en Desarrollo Web", where: "Universidad Nacional de La Matanza (UNLaM)" },
+        { when: "2023–2025", what: "Desarrollo Web Full-Stack", where: "Coderhouse · React, JavaScript, Backend" },
         { when: "Idiomas", what: "Español (nativo) · Inglés (C1)", where: "Cambridge First Certificate (FCE), Grade A" },
       ],
     },

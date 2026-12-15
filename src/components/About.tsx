@@ -24,8 +24,8 @@ export function About({ locale }: { locale: Locale }) {
                 <li key={item.what} className="grid gap-1 py-4 sm:grid-cols-[110px_1fr] sm:gap-4">
                   <span className="font-mono text-xs leading-6 text-subtle">{item.when}</span>
                   <div>
-                    <p className="text-sm font-medium text-fg">{item.what}</p>
-                    <p className="mt-0.5 text-sm text-muted">{item.where}</p>
+                    <p className="text-sm font-medium text-pretty text-fg">{item.what}</p>
+                    <p className="mt-0.5 text-sm text-pretty text-muted">{item.where}</p>
                   </div>
                 </li>
               ))}
