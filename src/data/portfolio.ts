@@ -94,7 +94,7 @@ export const projects: Project[] = [
       es: "App mobile-first de pedidos y gestión de entregas para una distribuidora de aceite de oliva, basada en seis años en ventas mayoristas.",
     },
     problem: {
-      en: "Orders from supermarkets and distributors arrived by phone and chat, then were re-typed by hand: slow, error-prone and hard to track in the field.",
+      en: "Orders from supermarkets and distributors arrived by phone or chat, then were re-typed by hand: slow, error-prone and hard to track in the field.",
       es: "Los pedidos de supermercados y distribuidores llegaban por teléfono o chat y se volvían a cargar a mano: lento, propenso a errores y difícil de seguir en la calle.",
     },
     solution: {

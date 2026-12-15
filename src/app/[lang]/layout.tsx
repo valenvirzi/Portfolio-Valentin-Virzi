@@ -33,8 +33,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     creator: site.name,
     keywords: [
       "Valentín Virzi",
-      "Frontend Developer",
-      "Full-Stack Developer",
+      ...(lang === "es"
+        ? ["Desarrollador Frontend", "Desarrollador Full-Stack"]
+        : ["Frontend Developer", "Full-Stack Developer"]),
       "React",
       "Next.js",
       "TypeScript",
