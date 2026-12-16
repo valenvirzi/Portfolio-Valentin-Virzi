@@ -66,6 +66,8 @@ export type Project = {
   summary: Localized;
   problem: Localized;
   solution: Localized<string[]>;
+  /** Override the "Problem" / "Solution" headings for passion projects that don't solve a client problem. */
+  labels?: { problem: Localized; solution: Localized };
 };
 
 export const projects: Project[] = [
@@ -115,26 +117,30 @@ export const projects: Project[] = [
     image: "/projects/devlife.webp",
     liveUrl: "https://dev-life-sim.vercel.app",
     year: "2025–2026",
-    stack: ["React", "TypeScript", "TanStack Router", "Zustand", "Recharts", "i18next"],
+    stack: ["React", "TypeScript", "Zustand", "TanStack Router", "i18next", "Vitest"],
     role: { en: "Browser game · Frontend", es: "Juego web · Frontend" },
     summary: {
-      en: "A bilingual browser game where you build a tech career, one decision at a time.",
-      es: "Un juego web bilingüe donde construís una carrera en IT, decisión por decisión.",
+      en: "A bilingual browser roguelite where you build a developer career week by week, with perks, minigames and an installable offline PWA.",
+      es: "Un roguelite web bilingüe donde construís una carrera como developer semana a semana, con perks, minijuegos y una PWA instalable que funciona offline.",
+    },
+    labels: {
+      problem: { en: "Why I built it", es: "Por qué lo hice" },
+      solution: { en: "What's inside", es: "Qué tiene" },
     },
     problem: {
-      en: "Simulation games pile up interdependent state (stats, events, time) that gets messy fast in UI code.",
-      es: "Los simuladores acumulan estado interdependiente (stats, eventos, tiempo) que se desordena rápido en la UI.",
+      en: "A side project made for fun, and a way to practice modeling a lot of interdependent state (stats, events, time) cleanly, away from the UI.",
+      es: "Un proyecto personal hecho por diversión, y una forma de practicar cómo modelar mucho estado interdependiente (stats, eventos, tiempo) de forma limpia, lejos de la UI.",
     },
     solution: {
       en: [
-        "Typed, centralized game state in Zustand, separated from rendering.",
-        "Progression charts with Recharts and type-safe routes with TanStack Router.",
-        "Full EN/ES support with i18next.",
+        "A pure weekly-loop engine with typed, versioned Zustand state, separated from rendering, plus a headless balance simulator.",
+        "38 random events, 26 perks, 6 minigames and 21 achievements, with 1,100+ Vitest tests including EN/ES parity checks.",
+        "Installable offline PWA, save export/import, accessible themes and full EN/ES support with i18next.",
       ],
       es: [
-        "Estado del juego tipado y centralizado en Zustand, separado del render.",
-        "Gráficos de progreso con Recharts y rutas type-safe con TanStack Router.",
-        "Soporte completo EN/ES con i18next.",
+        "Motor de bucle semanal puro con estado tipado y versionado en Zustand, separado del render, y un simulador de balance headless.",
+        "38 eventos aleatorios, 26 perks, 6 minijuegos y 21 logros, con más de 1.100 tests en Vitest, incluida la paridad EN/ES.",
+        "PWA instalable y offline, exportar/importar partida, temas accesibles y soporte completo EN/ES con i18next.",
       ],
     },
   },

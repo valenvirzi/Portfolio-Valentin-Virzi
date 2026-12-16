@@ -33,7 +33,7 @@ A frontend and full-stack developer who combines clean frontend work with 6+ yea
 - Targets: Lighthouse 95+, full keyboard navigation, mobile-first.
 - **Projects shown:**
   - **Aceite de Oliva B2B ordering** (`pedidos.aceiteoliva.com.ar`): live, in **early adoption**, login-only. Public proof is the demo deployment at `taking-buy-orders-app.vercel.app` (same codebase, `DEMO_MODE`, one-click role login, fake data reset nightly) plus the screenshots in `public/projects/` (local seeded copy, test data). Copy must not imply established scale, many users or measured business impact.
-  - **DevLife**, an IT career simulator (private repo).
+  - **DevLife**, a bilingual developer-career roguelite and installable PWA (private repo, client-only: no backend or leaderboard).
   - **LoadUp**, a plate calculator (public repo).
   - **Hybrid B2B/B2C e-commerce** (`e-commerce-b2b-seafood`, public repo). Its claimed stack (Auth.js, Recharts) still needs checking against the repo.
 
