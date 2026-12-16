@@ -330,7 +330,7 @@ export const content: Record<Locale, Content> = {
     hero: {
       status: "Available for Frontend & Full-Stack roles",
       role: "Frontend & Full-Stack Developer",
-      lede: "I build web apps shaped by six years in wholesale sales and logistics. Most recently, I shipped a B2B ordering platform for an olive oil distributor, now in early adoption.",
+      lede: "I build full-stack web apps with React, Next.js, TypeScript and PostgreSQL, from the database to the interface. Six years in wholesale sales and logistics taught me to build for the people who actually use the software.",
       ctaProjects: "View projects",
       ctaCv: "Download CV",
       copyEmail: "Copy email",
@@ -431,7 +431,7 @@ export const content: Record<Locale, Content> = {
     hero: {
       status: "Disponible para roles Frontend y Full-Stack",
       role: "Desarrollador Frontend y Full-Stack",
-      lede: "Desarrollo apps web, con seis años de experiencia en ventas mayoristas y logística. Lo último que entregué: una plataforma de pedidos B2B para una distribuidora de aceite de oliva, ya en uso en etapa inicial.",
+      lede: "Desarrollo aplicaciones web full-stack con React, Next.js, TypeScript y PostgreSQL, de la base de datos a la interfaz. Seis años en ventas mayoristas y logística me enseñaron a construir software para quienes realmente lo usan.",
       ctaProjects: "Ver proyectos",
       ctaCv: "Descargar CV",
       copyEmail: "Copiar email",
