@@ -30,6 +30,12 @@ export function About({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ol>
+
+            <h3 className="mt-8 font-mono text-xs tracking-wide text-subtle uppercase">{c.languages.label}</h3>
+            <div className="mt-4 border-y border-border py-4">
+              <p className="text-sm font-medium text-pretty text-fg">{c.languages.what}</p>
+              <p className="mt-0.5 text-sm text-pretty text-muted">{c.languages.where}</p>
+            </div>
           </div>
         </div>
       </div>

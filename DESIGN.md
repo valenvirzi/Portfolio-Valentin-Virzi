@@ -126,7 +126,7 @@ components:
 
 **Creative North Star: "The Shipping Log"**
 
-The site reads like a well-kept log of shipped work: each entry is dated, labelled and points at something you can open. Proof sits in the foreground (real screenshots in browser frames, live and source links, the CV), and the chrome around it stays as quiet as a terminal. Monospace labels number the sections (`01 — Projects`) and caption the evidence; Geist sans carries the reading. Nothing decorates for its own sake.
+The site reads like a well-kept log of shipped work: each entry is dated, labelled and points at something you can open. Proof sits in the foreground (real screenshots in browser frames, live and source links, the CV), and the chrome around it stays as quiet as a terminal. Monospace labels name the sections (`Projects`), date the entries and caption the evidence; Geist sans carries the reading. Nothing decorates for its own sake.
 
 Restraint is the voice. A single emerald signal marks what is live or actionable (the availability dot, the primary action, the "live demo" arrow, the "in production" badge) and appears nowhere else. Depth comes from stepping between near-black surfaces separated by hairline borders, not from shadows or gradients. Motion is limited to color transitions and a single pulsing status dot, and it switches off under `prefers-reduced-motion`.
 
@@ -172,7 +172,7 @@ A zinc-neutral ramp in two themes, plus one emerald signal that changes depth be
 - **Title** (600, 1.125rem): project names.
 - **Body** (400, 1rem–1.125rem, leading 1.625, max ~42rem): hero lede and About paragraphs, in Muted.
 - **Body Small** (400, 0.875rem, leading 1.625): card copy, buttons, timeline entries.
-- **Label** (Mono 400, 0.75rem, uppercase, tracking 0.025em, Subtle): section eyebrows (`01 — Projects`), `Problem` / `Solution` terms (0.7rem), timeline dates.
+- **Label** (Mono 400, 0.75rem, uppercase, tracking 0.025em, Subtle): section eyebrows (`Projects`, unnumbered), `Problem` / `Solution` terms (0.7rem), timeline dates.
 - **Tag** (Mono 400, 0.72rem, line-height 1.25rem): stack chips and project role lines.
 
 ### Named Rules
@@ -209,7 +209,7 @@ Gently rounded, never pill-heavy. Radii: 4px for small inline links, 6px for tag
 
 ### Buttons
 Compact and quiet. Height 40px, horizontal padding 16px, 8px radius, 0.875rem medium, an 8px icon gap, and 150ms color transitions (recipes in `src/components/ui.tsx`).
-- **Primary:** Signal Emerald fill with Emerald Ink text; on hover, opacity drops to 90%. One per view: "View projects" in the hero, "Send an email" in the contact section.
+- **Primary:** Signal Emerald fill with Emerald Ink text; on hover, opacity drops to 90%. One per view: "View projects" in the hero, "Send an email" in the contact section, which also offers "Download CV" as a secondary button.
 - **Secondary:** Surface fill, `border-strong` edge, Foreground text; on hover the border goes to `subtle` and the fill to `surface-2`. Used for the CV download and the copy-email button (in mono).
 - **Ghost:** no fill, Muted text; on hover the fill goes to `surface-2` and the text to Foreground. Used for the footer LinkedIn and GitHub links.
 - **Icon:** a 40px square with a Surface fill, a `border` edge and Muted icon; on hover the border goes to `border-strong` and the icon to Foreground. Every icon button carries an `aria-label`.
@@ -223,10 +223,10 @@ A mono chip: 0.72rem, a `surface-2` fill with a `border` edge, 6px radius, 2px �
 A full-radius Surface pill with a `border` edge and 0.75rem Muted text, led by an 8px emerald dot that pings (`motion-safe` only). It appears once, at the top of the hero.
 
 ### Project card (signature)
-An `<article>` with a Surface fill, a `border` edge and a 12px radius, padded 16px (20px at ≥640px). On hover, its border goes to `border-strong`. Inside, in order: a **browser frame**, a mono role line (plus an emerald "in production" badge that links to production), the title, a summary, a `<dl>` with **Problem** and **Solution** (solution items get a 4px emerald bullet), stack tags, then links: "Live demo" (Foreground, emerald ↗) and "Source" (Muted, GitHub icon), or a locked "Private repo".
+An `<article>` with a Surface fill, a `border` edge and a 12px radius, padded 16px (20px at ≥640px). On hover, its border goes to `border-strong`. Inside, in order: a **browser frame**, a mono line with the year and role (`2026 · Client project · Full-stack`; the featured card adds an emerald "in production" status pill, not a link, because production is login-only), the title, a summary, a `<dl>` with **Problem** and **Solution** (solution items get a 4px emerald bullet), stack tags, then links: "Live demo" (Foreground, emerald ↗) and "Source" (Muted, GitHub icon), or a locked "Private repo". An optional mono `liveNote` ("Sample data") follows the live link.
 
 ### Browser frame (signature)
-An 8px-radius frame with a 32px `surface-2` toolbar: three `border-strong` dots and a centered mono address bar showing the project domain. The screenshot sits in a 16:10 box (`object-cover object-top`). Without a screenshot, a dotted-grid wireframe stands in. On the featured card, an optional phone frame (27% width, aspect 390/844) overlaps the bottom-right, with padding reserved so it never covers the text. Below 640px the phone is hidden, because at that width it would be too small to read. The phone can hold a muted screen recording (`mobileVideo`) instead of a still. It plays only while on screen and never under reduced motion, and it carries a 32px pause/play button in the bottom-right corner, drawn as the 8px icon button (Surface fill, `border` edge, Muted icon, no blur) with a `hit-44` touch area. Without JS it shows the poster.
+An 8px-radius frame with a 32px `surface-2` toolbar: three `border-strong` dots and a centered mono address bar showing the project domain. The screenshot sits in a 16:10 box (`object-cover object-top`). Without a screenshot, a dotted-grid wireframe stands in. On the featured card, an optional phone frame (27% width, aspect 390/844) overlaps the bottom-right, with padding reserved so it never covers the text. Below 640px the browser frame would shrink past legibility, so the card shows only the phone still (centered, half the card width, max 220px) and hides the overlapping phone. The phone can hold a muted screen recording (`mobileVideo`) instead of a still. It plays only while on screen and never under reduced motion, and it carries a 32px pause/play button in the bottom-right corner, drawn as the 8px icon button (Surface fill, `border` edge, Muted icon, no blur) with a `hit-44` touch area. Without JS it shows the poster.
 
 ### Navigation
 A sticky 56px header. On the left, the mono wordmark `valentin.virzi` with an emerald `_`. On the right: anchor links (Muted → Foreground), a hairline divider, the `EN | ES` switch (the current language is plain Foreground text, the other a link with `hreflang`), the theme toggle (a 40px ghost square) and an outlined 36px "CV" link. The header row is `min-h-14` and its right-hand cluster wraps, so enlarged text never pushes controls off-screen.
