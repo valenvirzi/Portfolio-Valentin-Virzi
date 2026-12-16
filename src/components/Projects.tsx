@@ -98,11 +98,11 @@ function ProjectCard({
 
         <dl className="mt-5 space-y-4 text-sm leading-relaxed">
           <div>
-            <dt className="font-mono text-[0.7rem] tracking-wide text-subtle uppercase">{c.problem}</dt>
+            <dt className="font-mono text-[0.7rem] tracking-wide text-subtle uppercase">{p.labels ? t(p.labels.problem, locale) : c.problem}</dt>
             <dd className="mt-1 text-muted">{t(p.problem, locale)}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[0.7rem] tracking-wide text-subtle uppercase">{c.solution}</dt>
+            <dt className="font-mono text-[0.7rem] tracking-wide text-subtle uppercase">{p.labels ? t(p.labels.solution, locale) : c.solution}</dt>
             <dd className="mt-1">
               <ul className="space-y-1.5">
                 {t(p.solution, locale).map((s) => (

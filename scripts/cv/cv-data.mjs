@@ -65,7 +65,7 @@ export const cv = {
       {
         name: "DevLife — IT Career Simulator",
         link: { label: "dev-life-sim.vercel.app", href: "https://dev-life-sim.vercel.app" },
-        text: "Bilingual (EN/ES) browser simulation game about building a career in tech. React + TypeScript SPA with centralized, typed game state in Zustand, type-safe routing with TanStack Router, progression charts in Recharts, i18next internationalization and a highscore leaderboard backed by a REST API. Built with Vite and Tailwind CSS.",
+        text: "Bilingual (EN/ES) browser roguelite about building a developer career. React + TypeScript PWA (installable, offline) with a pure weekly-loop engine and typed, versioned game state in Zustand, type-safe routing with TanStack Router, progression charts in Recharts and i18next internationalization. 38 random events, 26 perks, 6 minigames and 21 achievements, covered by 1,100+ Vitest tests. Built with Vite and Tailwind CSS.",
       },
       {
         name: "LoadUp — Plate Calculator & Workout Tracker",
@@ -133,7 +133,7 @@ export const cv = {
       {
         name: "DevLife — Simulador de carrera IT",
         link: { label: "dev-life-sim.vercel.app", href: "https://dev-life-sim.vercel.app" },
-        text: "Juego de simulación web bilingüe (EN/ES) sobre construir una carrera en tecnología. SPA en React + TypeScript con estado del juego centralizado y tipado en Zustand, rutas type-safe con TanStack Router, gráficos de progreso con Recharts, internacionalización con i18next y tabla de puntajes conectada a una API REST. Desarrollado con Vite y Tailwind CSS.",
+        text: "Roguelite web bilingüe (EN/ES) sobre construir una carrera como developer. PWA en React + TypeScript (instalable y offline) con un motor de bucle semanal puro y estado del juego tipado y versionado en Zustand, rutas type-safe con TanStack Router, gráficos de progreso con Recharts e internacionalización con i18next. 38 eventos aleatorios, 26 perks, 6 minijuegos y 21 logros, cubiertos por más de 1.100 tests en Vitest. Desarrollado con Vite y Tailwind CSS.",
       },
       {
         name: "LoadUp — Calculadora de discos y seguimiento de entrenamientos",
