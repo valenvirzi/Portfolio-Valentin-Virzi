@@ -74,7 +74,7 @@ export const cv = {
       }
     ],
     education: [
-      { what: "Web Developer Degree", where: "Universidad Nacional de La Matanza (UNLaM)", dates: "2024 – Present" },
+      { what: "Associate Degree in Web Development", where: "Universidad Nacional de La Matanza (UNLaM)", dates: "2024 – Present" },
       { what: "Full-Stack Web Development", where: "Coderhouse", dates: "Mar 2023 – Nov 2025", detail: "Backend Development (2025) · React JS, JavaScript and Web Design (2023)" },
     ],
     languages: [
