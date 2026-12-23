@@ -28,7 +28,7 @@ export const cv = {
       languages: "Languages",
     },
     summary:
-      "Frontend / Full-Stack Developer building production web apps with React, Next.js, TypeScript and PostgreSQL. Designed and shipped a mobile-first B2B ordering and delivery platform for an olive oil distributor, now in production, drawing on 6+ years in wholesale sales, account management and B2B logistics. AI-first workflow: using Claude Code agents with skills and MCP servers, spec-driven development and AI code review to accelerate delivery while owning architecture, UX and verification.",
+      "Frontend / Full-Stack Developer building production web apps with React, Next.js, TypeScript and PostgreSQL. Designed and shipped a mobile-first B2B ordering and delivery platform for an olive oil distributor, now in production, drawing on 7+ years in wholesale sales, account management and B2B logistics. AI-first workflow: using Claude Code agents with skills and MCP servers, spec-driven development and AI code review to accelerate delivery while owning architecture, UX and verification.",
     skills: [
       ["Frontend", "React, Next.js (App Router), TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap, Zustand, TanStack Router, Recharts, Vite, i18next"],
       ["AI-Assisted Development", "Claude Code (agents, subagents, skills, MCP servers), GitHub Copilot, ChatGPT, Gemini, v0 (UI prototyping), Nano Banana (AI image generation), prompt and context engineering, spec-driven development, AI code review"],
@@ -52,7 +52,7 @@ export const cv = {
       {
         role: "Distribution Agent",
         org: "Truchas Buenos Aires (wholesale distributor)",
-        dates: "Nov 2019 – Mar 2026",
+        dates: "Nov 2019 – Dec 2026",
         bullets: [
           "Planned and optimized daily B2B and B2C delivery routes and tracked deliveries end to end.",
           "Managed wholesale client accounts, credit balances and payment collections.",
@@ -96,7 +96,7 @@ export const cv = {
       languages: "Idiomas",
     },
     summary:
-      "Desarrollador Frontend / Full-Stack enfocado en aplicaciones web en producción con React, Next.js, TypeScript y PostgreSQL. Diseñé y llevé a producción una plataforma B2B mobile-first de pedidos y gestión de entregas para una distribuidora de aceite de oliva, respaldada por más de 6 años de experiencia en ventas mayoristas, gestión de cuentas y logística B2B. Flujo de trabajo AI-first: uso agentes de Claude Code con skills y servidores MCP, spec-driven development y code review con IA para acelerar entregas, manteniendo el control de la arquitectura, la UX y la verificación.",
+      "Desarrollador Frontend / Full-Stack enfocado en aplicaciones web en producción con React, Next.js, TypeScript y PostgreSQL. Diseñé y llevé a producción una plataforma B2B mobile-first de pedidos y gestión de entregas para una distribuidora de aceite de oliva, respaldada por más de 7 años de experiencia en ventas mayoristas, gestión de cuentas y logística B2B. Flujo de trabajo AI-first: uso agentes de Claude Code con skills y servidores MCP, spec-driven development y code review con IA para acelerar entregas, manteniendo el control de la arquitectura, la UX y la verificación.",
     skills: [
       ["Frontend", "React, Next.js (App Router), TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap, Zustand, TanStack Router, Recharts, Vite, i18next"],
       ["Desarrollo asistido por IA", "Claude Code (agentes, subagentes, skills, servidores MCP), GitHub Copilot, ChatGPT, Gemini, v0 (prototipado UI), Nano Banana (imágenes con IA), prompt y context engineering, spec-driven development, code review con IA"],
@@ -120,7 +120,7 @@ export const cv = {
       {
         role: "Agente de Distribución",
         org: "Truchas Buenos Aires (distribuidora mayorista)",
-        dates: "Nov 2019 – Mar 2026",
+        dates: "Nov 2019 – Dic 2026",
         bullets: [
           "Planifiqué y optimicé rutas diarias de entrega B2B y B2C, haciendo seguimiento integral hasta la entrega.",
           "Administré cuentas corrientes, saldos y cobranzas de clientes mayoristas.",
