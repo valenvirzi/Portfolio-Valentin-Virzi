@@ -92,8 +92,8 @@ export const projects: Project[] = [
       es: "Proyecto para cliente · Full-stack",
     },
     summary: {
-      en: "Mobile-first ordering and delivery management for an olive oil distributor, built from six years in wholesale sales.",
-      es: "App mobile-first de pedidos y gestión de entregas para una distribuidora de aceite de oliva, basada en seis años en ventas mayoristas.",
+      en: "Mobile-first ordering and delivery management for an olive oil distributor, built from seven years in wholesale sales.",
+      es: "App mobile-first de pedidos y gestión de entregas para una distribuidora de aceite de oliva, basada en siete años en ventas mayoristas.",
     },
     problem: {
       en: "Orders from supermarkets and distributors arrived by phone or chat, then were re-typed by hand: slow, error-prone and hard to track in the field.",
@@ -336,7 +336,7 @@ export const content: Record<Locale, Content> = {
     hero: {
       status: "Available for Frontend & Full-Stack roles",
       role: "Frontend & Full-Stack Developer",
-      lede: "I build full-stack web apps with React, Next.js, TypeScript and PostgreSQL, from the database to the interface. Six years in wholesale sales and logistics taught me to build for the people who actually use the software.",
+      lede: "I build full-stack web apps with React, Next.js, TypeScript and PostgreSQL, from the database to the interface. Seven years in wholesale sales and logistics taught me to build for the people who actually use the software.",
       ctaProjects: "View projects",
       ctaCv: "Download CV",
       copyEmail: "Copy email",
@@ -368,7 +368,7 @@ export const content: Record<Locale, Content> = {
       eyebrow: "About",
       title: "From wholesale routes to web apps",
       body: [
-        "Before software, I spent 6+ years in wholesale sales, account management and B2B logistics. That's where I learned to own outcomes, work directly with clients and spot the operational bottlenecks worth solving with software.",
+        "Before software, I spent 7+ years in wholesale sales, account management and B2B logistics. That's where I learned to own outcomes, work directly with clients and spot the operational bottlenecks worth solving with software.",
         "My day-to-day workflow is AI-assisted: I use Claude Code agents with skills and MCP servers, spec-driven issues and AI code review to ship faster, while I own the architecture, UX and verification.",
         "I'm currently studying for an Associate Degree in Web Development at Universidad Nacional de La Matanza (UNLaM), backed by a full-stack specialization at Coderhouse.",
       ],
@@ -382,7 +382,7 @@ export const content: Record<Locale, Content> = {
             "Designed and built a mobile-first B2B ordering and delivery app with Next.js, TypeScript, PostgreSQL and Tailwind CSS.",
         },
         {
-          when: "Nov 2019 – Mar 2026",
+          when: "Nov 2019 – Dec 2026",
           what: "Distribution Agent",
           where: "Truchas Buenos Aires (wholesale distributor)",
           detail:
@@ -437,7 +437,7 @@ export const content: Record<Locale, Content> = {
     hero: {
       status: "Disponible para roles Frontend y Full-Stack",
       role: "Desarrollador Frontend y Full-Stack",
-      lede: "Desarrollo aplicaciones web full-stack con React, Next.js, TypeScript y PostgreSQL, de la base de datos a la interfaz. Seis años en ventas mayoristas y logística me enseñaron a construir software para quienes realmente lo usan.",
+      lede: "Desarrollo aplicaciones web full-stack con React, Next.js, TypeScript y PostgreSQL, de la base de datos a la interfaz. Siete años en ventas mayoristas y logística me enseñaron a construir software para quienes realmente lo usan.",
       ctaProjects: "Ver proyectos",
       ctaCv: "Descargar CV",
       copyEmail: "Copiar email",
@@ -469,7 +469,7 @@ export const content: Record<Locale, Content> = {
       eyebrow: "Sobre mí",
       title: "De las rutas mayoristas a las apps web",
       body: [
-        "Antes del software trabajé más de 6 años en ventas mayoristas, gestión de cuentas y logística B2B. Ahí aprendí a hacerme cargo de los resultados, a tratar directo con clientes y a detectar los cuellos de botella operativos que vale la pena resolver con software.",
+        "Antes del software trabajé más de 7 años en ventas mayoristas, gestión de cuentas y logística B2B. Ahí aprendí a hacerme cargo de los resultados, a tratar directo con clientes y a detectar los cuellos de botella operativos que vale la pena resolver con software.",
         "Trabajo con un flujo asistido por IA: uso agentes de Claude Code con skills y servidores MCP, issues guiados por especificaciones y code review con IA para entregar más rápido, mientras me ocupo de la arquitectura, la UX y la verificación.",
         "Actualmente curso la Tecnicatura Universitaria en Desarrollo Web en la Universidad Nacional de La Matanza (UNLaM), sumada a una especialización full-stack en Coderhouse.",
       ],
@@ -483,7 +483,7 @@ export const content: Record<Locale, Content> = {
             "Diseñé y desarrollé una app web B2B mobile-first de pedidos y gestión de entregas con Next.js, TypeScript, PostgreSQL y Tailwind CSS.",
         },
         {
-          when: "Nov 2019 – Mar 2026",
+          when: "Nov 2019 – Dic 2026",
           what: "Agente de Distribución",
           where: "Truchas Buenos Aires (mayorista)",
           detail:
